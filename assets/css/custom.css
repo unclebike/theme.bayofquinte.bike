@@ -1548,6 +1548,12 @@ ______________________________________________________________*/
    background-color: var(--color-one);
 }
 
+@media (prefers-color-scheme: dark) {
+   .auto-dark-mode .post-content .route-facts {
+      background-color: var(--color-one);
+   }
+}
+
 .post-content .route-facts h2 {
    font-size: 20px;
    margin: 0 0 14px;
