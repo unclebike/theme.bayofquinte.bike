@@ -11,6 +11,8 @@
 		<link rel="stylesheet" type="text/css" href="{{asset "css/custom.css"}}">
 		{{{block "custom_head"}}}
 		{{ghost_head}}
+		{{>schema/organization}}
+		{{#is "post"}}{{>schema/breadcrumbs}}{{/is}}
 	</head>
 	<body class="{{body_class}}{{#if @custom.navigation_on_the_right_side}} global-nav-right{{/if}}{{#if @custom.standard_load_more_button}} global-load-more{{/if}}">
 		<div class="global-wrap">

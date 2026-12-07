@@ -13,7 +13,7 @@
           {{#if @custom.sponsor_logo}}
             <img src="{{@custom.sponsor_logo}}" alt="{{name}}" class="hero-sponsor-logo">
           {{else}}
-            <img src="/assets/image/HC-wordmark.svg" alt="{{name}}" class="hero-sponsor-logo">
+            <img src="{{asset "image/HC-wordmark.svg"}}" alt="{{name}}" class="hero-sponsor-logo">
           {{/if}}
 
           {{!-- ✅ Dynamically load the tag’s description as the main headline --}}
