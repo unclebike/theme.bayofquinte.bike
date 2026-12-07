@@ -9,7 +9,7 @@
 	"legalName": "BOQ.BIKE Incorporated",
 	"url": "{{@site.url}}/",
 	{{#if @site.logo}}"logo": "{{@site.logo}}",{{/if}}
-	{{#if @site.description}}"description": "{{@site.description}}",{{/if}}
+	{{#if @site.description}}"description": {{json @site.description}},{{/if}}
 	"sport": "Cycling",
 	"address": {
 		"@type": "PostalAddress",
