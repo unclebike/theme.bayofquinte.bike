@@ -1,0 +1,32 @@
+{{!-- Organization JSON-LD, site-wide. Edit names and profile links here. --}}
+<script type="application/ld+json">
+{
+	"@context": "https://schema.org",
+	"@type": "SportsOrganization",
+	"@id": "{{@site.url}}/#organization",
+	"name": "BOQ.BIKE",
+	"alternateName": ["Bay of Quinte Adventure Cycling Club", "BOQ BIKE"],
+	"url": "{{@site.url}}/",
+	{{#if @site.logo}}"logo": "{{@site.logo}}",{{/if}}
+	{{#if @site.description}}"description": "{{@site.description}}",{{/if}}
+	"sport": "Cycling",
+	"address": {
+		"@type": "PostalAddress",
+		"addressLocality": "Belleville",
+		"addressRegion": "ON",
+		"addressCountry": "CA"
+	},
+	"areaServed": [
+		{ "@type": "AdministrativeArea", "name": "Prince Edward County, Ontario" },
+		{ "@type": "AdministrativeArea", "name": "Hastings County, Ontario" },
+		{ "@type": "AdministrativeArea", "name": "Lennox and Addington County, Ontario" },
+		{ "@type": "AdministrativeArea", "name": "Northumberland County, Ontario" }
+	],
+	"sameAs": [
+		"https://ridewithgps.com/organizations/6600-bayofquinte-bike",
+		"https://www.instagram.com/bayofquinte.bike/"{{#if @site.facebook}},
+		"{{social_url type="facebook"}}"{{/if}}{{#if @site.twitter}},
+		"{{social_url type="twitter"}}"{{/if}}
+	]
+}
+</script>

@@ -12,21 +12,9 @@
                         {{/if}}
                         <div class="loop-item-content">
                             {{>members/visibility_label}}
-                            {{#is "index"}}
-                                {{#if @first}}
-                                    <h1 class="loop-item-title global-title">
-                                        <a href="{{url}}" class="global-underline">{{title}}</a>
-                                    </h1>
-                                {{else}}
-                                    <h2 class="loop-item-title global-title">
-                                        <a href="{{url}}" class="global-underline">{{title}}</a>
-                                    </h2>
-                                {{/if}}
-                            {{else}}
-                                <h2 class="loop-item-title global-title">
-                                    <a href="{{url}}" class="global-underline">{{title}}</a>
-                                </h2>
-                            {{/is}}
+                            <h2 class="loop-item-title global-title">
+                                <a href="{{url}}" class="global-underline">{{title}}</a>
+                            </h2>
                             {{#if @custom.show_author}}
                                 <div class="loop-item-meta global-meta">
                                     {{#has author="count:1"}}

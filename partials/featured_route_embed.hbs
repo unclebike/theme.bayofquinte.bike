@@ -1,11 +1,26 @@
-<div id="pinned" class="pinned-section">
-  <div class="pinned-wrap">
-    <div class="pinned-item">
-      <iframe 
-        src="https://boq.bike/api/routes/explore/map?org=boq&site=https://bayofquinte.bike&icons=https://boq.bike&style=mapbox://styles/tilley/cl0sia1dj000u14nmil6oqaox"
-        style="width: clamp(300px, 100%, 100vw); height: clamp(300px, 550px, 90vh); border: none;"
-        scrolling="no">
-      </iframe>
-    </div>
-  </div>
-</div>
+{{!-- Homepage route map, loaded on click. The interactive map (Mapbox in an iframe) only downloads when a visitor asks for it, which keeps the homepage fast. --}}
+<section id="route-map" class="route-map-section">
+	<div class="route-map-facade" data-map-src="https://boq.bike/api/routes/explore/map?org=boq&site=https://bayofquinte.bike&icons=https://boq.bike&style=mapbox://styles/tilley/cl0sia1dj000u14nmil6oqaox">
+		<h2 class="route-map-title">{{t "Explore the route map"}}</h2>
+		<p class="route-map-text">{{t "Every BOQ.BIKE route across Prince Edward County, Hastings, Lennox and Addington and Northumberland on one interactive map."}}</p>
+		<button type="button" class="global-button route-map-load">{{t "Load the interactive map"}}</button>
+		<noscript><p class="route-map-text"><a href="https://boq.bike/api/routes/explore/map?org=boq&site=https://bayofquinte.bike&icons=https://boq.bike&style=mapbox://styles/tilley/cl0sia1dj000u14nmil6oqaox">{{t "Open the route map"}}</a></p></noscript>
+	</div>
+</section>
+<script>
+(function () {
+	var facade = document.querySelector('.route-map-facade');
+	if (!facade) return;
+	var button = facade.querySelector('.route-map-load');
+	button.addEventListener('click', function () {
+		var frame = document.createElement('iframe');
+		frame.src = facade.getAttribute('data-map-src');
+		frame.title = 'BOQ.BIKE route map';
+		frame.className = 'route-map-frame';
+		frame.setAttribute('scrolling', 'no');
+		frame.setAttribute('allow', 'fullscreen; geolocation');
+		facade.replaceWith(frame);
+		frame.focus();
+	});
+})();
+</script>

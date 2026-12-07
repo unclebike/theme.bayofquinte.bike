@@ -13,10 +13,10 @@
 		</div>
 		<div id="icons" class="footer-icons">
 			{{#if @site.facebook}}
-			<a href="{{facebook_url}}" aria-label="link Facebook">{{>icons/social/facebook}}</a>
+			<a href="{{social_url type="facebook"}}" aria-label="link Facebook">{{>icons/social/facebook}}</a>
 			{{/if}}
 			{{#if @site.twitter}}
-			<a href="{{twitter_url}}" aria-label="link X">{{>icons/social/x}}</a>
+			<a href="{{social_url type="twitter"}}" aria-label="link X">{{>icons/social/x}}</a>
 			{{/if}}
 			{{>footer_icons}}
 		</div>

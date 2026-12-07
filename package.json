@@ -38,6 +38,11 @@
       "contact_form_endpoint" : {
         "type" : "text"
       },
+      "app_url" : {
+        "default" : "https://app.boq.bike",
+        "description" : "BOQ.BIKE app address, no trailing slash. Join buttons go to its /join/ page.",
+        "type" : "text"
+      },
       "content_api_key_for_search" : {
         "type" : "text"
       },
@@ -46,6 +51,12 @@
         "type" : "text"
       },
       "footer_copyright" : {
+        "type" : "text"
+      },
+      "homepage_heading" : {
+        "default" : "Gravel cycling routes and events in the Bay of Quinte, Ontario",
+        "description" : "Homepage main heading (H1). Say what the site is about.",
+        "group" : "homepage",
         "type" : "text"
       },
       "logo_for_dark_color_scheme" : {
