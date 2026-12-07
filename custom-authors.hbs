@@ -1,5 +1,5 @@
 {{!< default}}
-{{#get "authors" limit="all" include="count.posts" order="count.posts desc" as |authors_top|}}
+{{#get "authors" limit="100" include="count.posts" order="count.posts desc" as |authors_top|}}
 {{#if authors_top}}
 <div class="loop-wrap">
 	{{#foreach authors to="4"}}

@@ -1,7 +1,7 @@
 {{!< default}} 
 {{!-- HERO SPONSOR SECTION --}}
 {{#get "tags"
-  limit="all"
+  limit="100"
   filter="slug:[hastings-county]"
   include="count.posts"
   order="id asc"
@@ -72,7 +72,7 @@
 {{/get}}
 
 {{!-- OTHER TAG SECTIONS --}}
-{{#get "tags" limit="all" filter="slug:-[hastings-county, adventurer, rambler, wineries, epic, explorer, best, millennium-trail, breweries, guides]" include="count.posts" order="id asc" as |tags_top|}}
+{{#get "tags" limit="100" filter="slug:-[hastings-county, adventurer, rambler, wineries, epic, explorer, best, millennium-trail, breweries, guides]" include="count.posts" order="id asc" as |tags_top|}}
   {{#if tags_top}}
   <div class="loop-wrap">
     {{#foreach tags_top limit="3"}}

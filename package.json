@@ -77,36 +77,18 @@
         "description" : "Set to false if you don’t want to display the authors widget",
         "type" : "boolean"
       },
-      "sponsor_cta_text" : {
-        "default" : "Learn More",
-        "description" : "Enter the text for the call-to-action button in the hero section.",
-        "group" : "sponsors",
-        "type" : "text"
-      },
       "sponsor_logo" : {
         "description" : "Upload a sponsor logo to display in the hero section",
-        "group" : "sponsors",
+        "group" : "homepage",
         "type" : "image"
       },
       "standard_load_more_button" : {
         "default" : false,
         "type" : "boolean"
       },
-      "tag_for_special_section_1" : {
-        "default" : "featured",
-        "description" : "Specify the tag slug you want to exclude in the loop.",
-        "group" : "homepage",
-        "type" : "text"
-      },
-      "tag_for_special_section_2" : {
-        "default" : "guide",
-        "description" : "Specify the tag slug you want to exclude in the loop.",
-        "group" : "homepage",
-        "type" : "text"
-      },
       "tag_for_special_section_3" : {
         "default" : "events",
-        "description" : "Specify the tag slug you want to exclude in the loop.",
+        "description" : "Tag slug of event posts, used by the Events page template.",
         "group" : "homepage",
         "type" : "text"
       },

@@ -1,4 +1,4 @@
-<div class="membership-cards" data-active-price="{{@site.portal_default_plan}}" data-active-price-plans="{{@site.portal_plans}}"{{#get "tiers" limit="all" filter="visibility:public+type:paid" as |public_paid_tiers|}} data-active-public-paid-tiers="{{#if public_paid_tiers}}true{{else}}false{{/if}}"{{/get}}>
+<div class="membership-cards" data-active-price="{{@site.portal_default_plan}}" data-active-price-plans="{{@site.portal_plans}}"{{#get "tiers" limit="100" filter="visibility:public+type:paid" as |public_paid_tiers|}} data-active-public-paid-tiers="{{#if public_paid_tiers}}true{{else}}false{{/if}}"{{/get}}>
 	{{#if @site.paid_members_enabled}}
 	<div class="membership-switch" >
 		<div class="membership-switch-wrap">
@@ -33,7 +33,7 @@
 	{{/if}}
 	{{/if}}
 	{{#if @site.paid_members_enabled}}
-	{{#get "tiers" include="monthly_price,yearly_price,benefits" filter="visibility:public+type:paid" limit="all"}}
+	{{#get "tiers" include="monthly_price,yearly_price,benefits" filter="visibility:public+type:paid" limit="100"}}
 	{{#foreach tiers}}
 	<div class="membership-card">
 		<div class="membership-card-content">
