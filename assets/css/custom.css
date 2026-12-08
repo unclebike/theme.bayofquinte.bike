@@ -1747,15 +1747,18 @@ h1, h2, h3, h4, h5, h6 {
    fill: rgba(255, 255, 255, .92);
 }
 
-/* Wordmark: icon plus live text, as in the app */
+/* Wordmark: the official BOQ.BIKE logo, rebuilt as icon plus live text.
+   Measured against the official logo PNG: Tide Sans 500 (Dudette) with the
+   ss01 alternate Q, tracking about .01em; the icon is 1.07em tall and sits
+   .41em from the text. Size the whole mark with font-size. */
 .boq-wordmark {
    display: inline-flex;
    align-items: center;
-   gap: 12px;
+   gap: .41em;
    text-decoration: none;
    line-height: 1;
    font-family: 'Tide Sans', 'Mulish', sans-serif;
-   font-weight: 600;
+   font-weight: 500;
    font-feature-settings: 'ss01';
    letter-spacing: .01em;
    white-space: nowrap;
@@ -1763,31 +1766,52 @@ h1, h2, h3, h4, h5, h6 {
 
 .boq-wordmark img {
    width: auto;
-   height: 44px;
+   height: 1.07em;
 }
 
+/* Which icon: the official one on cream, the app's outlined one on green */
+.boq-mark-dark,
+.header-logo .boq-mark-light {
+   display: none;
+}
+
+.header-logo .boq-mark-dark {
+   display: block;
+}
+
+.dark-mode .footer-logo .boq-mark-light {
+   display: none;
+}
+
+.dark-mode .footer-logo .boq-mark-dark {
+   display: block;
+}
+
+@media (prefers-color-scheme:dark) {
+   .auto-dark-mode .footer-logo .boq-mark-light {
+      display: none;
+   }
+
+   .auto-dark-mode .footer-logo .boq-mark-dark {
+      display: block;
+   }
+}
+
+/* White on the green header, as in the app's top bar */
 .header-logo .boq-wordmark {
-   font-size: 30px;
+   font-size: 40px;
    color: #fff;
 }
 
+/* The logo's own coral on the cream footer */
 .footer-logo .boq-wordmark {
-   font-size: 24px;
-   color: var(--boq-green);
-}
-
-.footer-logo .boq-wordmark img {
-   height: 34px;
+   font-size: 30px;
+   color: var(--boq-coral);
 }
 
 @media (max-width:480px) {
    .header-logo .boq-wordmark {
-      font-size: 24px;
-      gap: 10px;
-   }
-
-   .boq-wordmark img {
-      height: 36px;
+      font-size: 30px;
    }
 }
 
