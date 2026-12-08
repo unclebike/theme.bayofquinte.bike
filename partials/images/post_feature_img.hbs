@@ -1,10 +1,21 @@
-<img 
-  srcset="
-    {{img_url feature_image size="s"}} 300w,
-    {{img_url feature_image size="m"}} 600w,
-    {{img_url feature_image size="l"}} 1000w,
-    {{img_url feature_image size="xl"}} 2000w"
-  sizes="(max-width: 600px) 100vw, (max-width: 1200px) 80vw, 1000px"
-  src="{{img_url feature_image size="l"}}"
-  fetchpriority="high"
-  alt="{{#if feature_image_alt}}{{feature_image_alt}}{{else}}{{title}}{{/if}}">
+{{!-- Post and page hero, usually the LCP element: never lazy, fetchpriority high, AVIF first.
+     1600w sits between 1000w and 2000w so a phone at 2-3x density no longer jumps straight to the 2000px file. --}}
+<picture>
+  <source type="image/avif"
+    srcset="
+      {{img_url feature_image size="m" format="avif"}} 600w,
+      {{img_url feature_image size="l" format="avif"}} 1000w,
+      {{img_url feature_image size="xl" format="avif"}} 1600w,
+      {{img_url feature_image size="xxl" format="avif"}} 2000w"
+    sizes="(max-width: 767px) 100vw, (max-width: 1200px) 80vw, 1000px">
+  <img
+    srcset="
+      {{img_url feature_image size="m"}} 600w,
+      {{img_url feature_image size="l"}} 1000w,
+      {{img_url feature_image size="xl"}} 1600w,
+      {{img_url feature_image size="xxl"}} 2000w"
+    sizes="(max-width: 767px) 100vw, (max-width: 1200px) 80vw, 1000px"
+    src="{{img_url feature_image size="l"}}"
+    fetchpriority="high"
+    alt="{{#if feature_image_alt}}{{feature_image_alt}}{{else}}{{title}}{{/if}}">
+</picture>

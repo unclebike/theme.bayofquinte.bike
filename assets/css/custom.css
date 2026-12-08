@@ -1932,3 +1932,85 @@ h1, h2, h3, h4, h5, h6 {
       color: #f7f9f9;
    }
 }
+
+/* --------------------------------------------------------------------------
+   Images (2026-12): see docs/images.md for what each rule is for and the
+   browser support it relies on.
+   -------------------------------------------------------------------------- */
+
+/* Theme images are now wrapped in <picture> for AVIF. display: contents keeps
+   the existing ".global-image img" / ".post-image img" layout rules working
+   exactly as before. */
+.global-image picture,
+.post-image picture {
+   display: contents;
+}
+
+/* While a lazy card image is still on its way, show a soft tone instead of a
+   blank hole. */
+.global-image {
+   background-color: var(--color-two);
+}
+
+/* Cards: a small, slow zoom on hover so the photo reacts to the pointer.
+   Only for mice and only when the reader hasn't asked for less motion. */
+.loop-item-image,
+.pinned-image,
+.nextprev-image {
+   overflow: hidden;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+   .loop-item-image img,
+   .pinned-image img,
+   .nextprev-image img {
+      transition: transform .6s cubic-bezier(.2, .7, .2, 1);
+   }
+
+   .loop-item-elements:hover .loop-item-image img,
+   .pinned-item:hover .pinned-image img,
+   .nextprev-newer:hover .nextprev-image img,
+   .nextprev-older:hover .nextprev-image img {
+      transform: scale(1.04);
+   }
+}
+
+/* Captions under photos: balanced lines instead of one orphan word
+   (text-wrap: balance, Baseline widely available Nov 2026). */
+.post-content figcaption,
+.post-image-caption {
+   text-wrap: balance;
+}
+
+/* Ghost comments load in an iframe that starts ~150px tall and grows to
+   ~335px, pushing the subscribe box down while it is on screen (measured
+   CLS 0.186 on a mobile route post). Reserve the space up front. */
+#ghost-comments-root {
+   min-height: 330px;
+}
+
+/* Card photo carries over into the post's hero when you open it
+   (cross-document View Transitions: Chrome/Edge 126+, Safari 18.2+;
+   Firefox simply navigates as before). The script that names the two
+   images is in partials/image_head.hbs. */
+@media (prefers-reduced-motion: no-preference) {
+   @view-transition {
+      navigation: auto;
+   }
+
+   ::view-transition-group(root) {
+      animation-duration: .2s;
+   }
+
+   ::view-transition-group(boq-hero) {
+      animation-duration: .35s;
+      animation-timing-function: cubic-bezier(.2, .7, .2, 1);
+   }
+
+   ::view-transition-old(boq-hero),
+   ::view-transition-new(boq-hero) {
+      height: 100%;
+      object-fit: cover;
+      overflow: clip;
+   }
+}
