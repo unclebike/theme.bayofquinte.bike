@@ -1,1 +1,10 @@
-<img src="{{feature_image}}" loading="lazy" alt="{{title}}">
+<picture>
+  <source type="image/avif"
+    srcset="{{img_url feature_image size="m" format="avif"}} 600w, {{img_url feature_image size="l" format="avif"}} 1000w, {{img_url feature_image size="xxl" format="avif"}} 2000w"
+    sizes="auto, 100vw">
+  <img
+    srcset="{{img_url feature_image size="m"}} 600w, {{img_url feature_image size="l"}} 1000w, {{img_url feature_image size="xxl"}} 2000w"
+    sizes="auto, 100vw"
+    src="{{img_url feature_image size="l"}}"
+    loading="lazy" decoding="async" alt="{{title}}">
+</picture>

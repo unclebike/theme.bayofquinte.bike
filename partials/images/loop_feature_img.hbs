@@ -1,9 +1,20 @@
-<img 
-  srcset="
-    {{img_url feature_image size="s"}} 300w,
-    {{img_url feature_image size="m"}} 600w,
-    {{img_url feature_image size="l"}} 1000w"
-  sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 400px"
-  src="{{img_url feature_image size="m"}}"
-  {{^if is_pinned}}loading="lazy"{{/if}}
-  alt="{{title}}">
+{{!-- Card image. AVIF first (Baseline, widely available since July 2026; a 537 KB PNG card becomes 37 KB), the original format as fallback.
+     Lazy cards use sizes="auto" (Chrome 126+, Firefox 150+) so the browser picks a width from the real card size; Safari uses the fallback list. --}}
+<picture>
+  <source type="image/avif"
+    srcset="
+      {{img_url feature_image size="s" format="avif"}} 300w,
+      {{img_url feature_image size="m" format="avif"}} 600w,
+      {{img_url feature_image size="l" format="avif"}} 1000w"
+    sizes="{{#if is_pinned}}(max-width: 900px) 50vw, 40vw{{else}}auto, (max-width: 600px) 100vw, (max-width: 900px) 50vw, 400px{{/if}}">
+  <img
+    srcset="
+      {{img_url feature_image size="s"}} 300w,
+      {{img_url feature_image size="m"}} 600w,
+      {{img_url feature_image size="l"}} 1000w"
+    sizes="{{#if is_pinned}}(max-width: 900px) 50vw, 40vw{{else}}auto, (max-width: 600px) 100vw, (max-width: 900px) 50vw, 400px{{/if}}"
+    src="{{img_url feature_image size="m"}}"
+    {{^if is_pinned}}loading="lazy"{{/if}}
+    decoding="async"
+    alt="{{#if feature_image_alt}}{{feature_image_alt}}{{else}}{{title}}{{/if}}">
+</picture>

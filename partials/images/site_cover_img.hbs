@@ -1,1 +1,21 @@
-<img src="{{@site.cover_image}}" {{^if is_cover}}loading="lazy"{{/if}} alt="{{@site.title}}">
+{{!-- Site cover. On the homepage (is_cover) it is the LCP image, so it loads eagerly at high priority.
+     Before: the 2000px original (714 KB JPEG) on every screen. Now a phone gets a ~1000px AVIF (~126 KB). --}}
+<picture>
+  <source type="image/avif"
+    srcset="
+      {{img_url @site.cover_image size="m" format="avif"}} 600w,
+      {{img_url @site.cover_image size="l" format="avif"}} 1000w,
+      {{img_url @site.cover_image size="xl" format="avif"}} 1600w,
+      {{img_url @site.cover_image size="xxl" format="avif"}} 2000w"
+    sizes="100vw">
+  <img
+    srcset="
+      {{img_url @site.cover_image size="m"}} 600w,
+      {{img_url @site.cover_image size="l"}} 1000w,
+      {{img_url @site.cover_image size="xl"}} 1600w,
+      {{img_url @site.cover_image size="xxl"}} 2000w"
+    sizes="100vw"
+    src="{{img_url @site.cover_image size="l"}}"
+    {{#if is_cover}}fetchpriority="high"{{else}}loading="lazy" decoding="async"{{/if}}
+    alt="{{@site.title}}">
+</picture>

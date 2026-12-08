@@ -1,0 +1,44 @@
+{{!-- Image-related head additions. See docs/images.md.
+
+  1. Speculation Rules prefetch (Chromium only, ignored elsewhere): when a reader rests the pointer on
+     a link to another page of this site (or starts a tap), the browser fetches that page's HTML early,
+     so the post and its hero image start loading sooner. Prefetch, not prerender: prerender would run
+     the page's scripts, which could count page views that never happened.
+  2. Card-to-hero view transition: names the clicked card's photo and the post's hero "boq-hero" so the
+     browser morphs one into the other. Inline and in <head> because pagereveal fires before first paint. --}}
+<script type="speculationrules">
+{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/ghost/*","/members/*","/signin/*","/signup/*","/account/*"]}},{"not":{"selector_matches":"[rel~=nofollow], [data-no-prefetch]"}}]},"eagerness":"moderate"}]}
+</script>
+<script>
+(function () {
+	if (!('onpagereveal' in window)) return;
+	var KEY = 'boq-vt-hero';
+	var path = function (u) { try { return new URL(u, location.href).pathname; } catch (e) { return ''; } };
+	var cardImage = function (link) {
+		var card = link.closest('.loop-item-elements, .pinned-item, .nextprev-newer, .nextprev-older');
+		return card && card.querySelector('.global-image img');
+	};
+	var name = function (img, vt) {
+		if (!img || !vt) return;
+		img.style.viewTransitionName = 'boq-hero';
+		vt.finished.finally(function () { img.style.viewTransitionName = ''; });
+	};
+	document.addEventListener('click', function (e) {
+		var link = e.target.closest && e.target.closest('a[href]');
+		try { sessionStorage.setItem(KEY, link && cardImage(link) ? path(link.href) : ''); } catch (err) {}
+	}, true);
+	window.addEventListener('pageswap', function (e) {
+		var target; try { target = sessionStorage.getItem(KEY); } catch (err) {}
+		if (!e.viewTransition || !target) return;
+		var links = document.querySelectorAll('a.global-link[href], .nextprev-image[href]');
+		for (var i = 0; i < links.length; i++) {
+			if (path(links[i].href) === target) { name(cardImage(links[i]), e.viewTransition); return; }
+		}
+	});
+	window.addEventListener('pagereveal', function (e) {
+		var target; try { target = sessionStorage.getItem(KEY); sessionStorage.removeItem(KEY); } catch (err) {}
+		if (!e.viewTransition || target !== location.pathname) return;
+		name(document.querySelector('.post-image img'), e.viewTransition);
+	});
+})();
+</script>

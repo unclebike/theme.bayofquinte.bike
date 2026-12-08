@@ -1,1 +1,5 @@
-<img src="{{cover_image}}" loading="lazy" alt="">
+<img
+  srcset="{{img_url cover_image size="m"}} 600w, {{img_url cover_image size="l"}} 1000w, {{img_url cover_image size="xxl"}} 2000w"
+  sizes="auto, 100vw"
+  src="{{img_url cover_image size="l"}}"
+  loading="lazy" decoding="async" alt="">

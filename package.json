@@ -10,7 +10,8 @@
       "s": { "width": 300 },
       "m": { "width": 600 },
       "l": { "width": 1000 },
-      "xl": { "width": 2000 }
+      "xl": { "width": 1600 },
+      "xxl": { "width": 2000 }
     },
     "card_assets" : {
       "exclude" : [
