@@ -59,6 +59,12 @@
         "group" : "homepage",
         "type" : "text"
       },
+      "homepage_facts" : {
+        "default" : "50+ free routes · 4 counties · 500+ riders in the club",
+        "description" : "Short line of facts under the homepage heading. Leave blank to hide it.",
+        "group" : "homepage",
+        "type" : "text"
+      },
       "logo_for_dark_color_scheme" : {
         "type" : "image",
         "visibility" : "color_scheme:[Dark,Auto]"

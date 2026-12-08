@@ -2,8 +2,9 @@
 <section class="home-intro">
 	<h1 class="home-intro-title global-title">{{#if @custom.homepage_heading}}{{@custom.homepage_heading}}{{else}}{{@site.title}}{{/if}}</h1>
 	{{#is "home"}}
-	{{#if @site.description}}
-	<p class="home-intro-description">{{@site.description}}</p>
+	{{!-- A line of facts instead of the site description, which repeated the H1. Edit it in Design, Homepage. Leave it blank to hide it. --}}
+	{{#if @custom.homepage_facts}}
+	<p class="home-intro-facts">{{@custom.homepage_facts}}</p>
 	{{/if}}
 	<div class="home-intro-actions">
 		<a class="global-button" href="{{@custom.app_url}}/join/">{{t "Join the club, free"}}</a>
