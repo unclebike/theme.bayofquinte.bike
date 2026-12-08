@@ -36,6 +36,9 @@
 					loading="lazy" decoding="async" alt="">
 			</picture>
 			{{/if}}
+			{{#match slug "hastings-county"}}
+			<img class="region-card-mark" src="{{#if @custom.sponsor_logo}}{{@custom.sponsor_logo}}{{else}}{{asset "image/HC-wordmark.svg"}}{{/if}}" alt="" width="300" height="150">
+			{{/match}}
 		</a>
 		<div class="region-card-body">
 			{{#get "posts" filter="tag:{{slug}}+tag:[rambler,adventurer,epic,explorer]" order="featured desc, published_at desc" limit="4" as |routes pages|}}

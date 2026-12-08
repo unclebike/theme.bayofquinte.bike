@@ -220,6 +220,19 @@
    text-decoration: underline;
 }
 
+/* Hastings County's "Wildly Hastings, Authentic" wordmark sits on its photo,
+   the way the other counties carry their icons in the picture itself. */
+.region-card-image .region-card-mark {
+   position: absolute;
+   inset: 0;
+   width: 56%;
+   height: auto;
+   max-height: 70%;
+   margin: auto;
+   object-fit: contain;
+   filter: drop-shadow(0 2px 8px rgba(0, 0, 0, .35));
+}
+
 /* Start towns and themes: compact labelled chips instead of big boxes,
    and only places under "Start towns". */
 .hub-chips {
