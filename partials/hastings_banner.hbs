@@ -3,7 +3,8 @@
 	The tag's own hero picture is shown whole, so the rider and the green chain-dot route line
 	read as the brand graphic, with the wordmark in the clear sky above the line. Under it a
 	deep purple band holds the pitch, the route count and the three newest Hastings routes.
-	Expects a hastings-county tag as context.
+	Expects a hastings-county tag as context. On the tag page itself pass on_tag=true:
+	the button then joins the club in the app instead of linking to the page you're on.
 --}}
 <section class="hc-banner" aria-labelledby="hc-banner-title">
 	<a class="hc-banner-picture" href="{{url}}" tabindex="-1" aria-hidden="true">
@@ -13,14 +14,18 @@
 			width="1600" height="600" alt="" decoding="async">
 		<img class="hc-banner-mark" src="{{#if @custom.sponsor_logo}}{{@custom.sponsor_logo}}{{else}}{{asset "image/HC-wordmark.svg"}}{{/if}}" alt="" width="300" height="150">
 	</a>
-	<div class="hc-banner-band">
+	<div class="hc-banner-band{{#if on_tag}} is-tag{{/if}}">
 		<div class="hc-banner-pitch">
-			<h2 id="hc-banner-title" class="hc-banner-title">{{#if description}}{{description}}{{else}}{{name}}{{/if}}</h2>
+			{{#if on_tag}}<h1 id="hc-banner-title" class="hc-banner-title">{{else}}<h2 id="hc-banner-title" class="hc-banner-title">{{/if}}{{#if description}}{{description}}{{else}}{{name}}{{/if}}{{#if on_tag}}</h1>{{else}}</h2>{{/if}}
 			<p class="hc-banner-sub">{{t "Routes made with Hastings County."}}</p>
 			<div class="hc-banner-actions">
+				{{#if on_tag}}
+				<a href="{{@custom.app_url}}/join/?utm_source=bayofquinte.bike&utm_medium=hastings_tag&utm_content=banner_join" class="global-button hc-banner-cta">{{t "Join free to ride them"}}</a>
+				{{else}}
 				{{#get "posts" filter="tag:{{slug}}+tag:[rambler,adventurer,epic,explorer]" limit="1" as |count_posts pages|}}
 				<a href="{{../url}}" class="global-button hc-banner-cta">{{t "Discover our"}} {{pages.total}} {{t "routes"}}</a>
 				{{/get}}
+				{{/if}}
 			</div>
 			<div class="hc-banner-links">
 				<a class="hc-banner-link" href="/gravel-hastings-county/">{{t "Gravel guide"}}</a>
@@ -28,6 +33,7 @@
 				<a class="hc-banner-link" href="https://hastings.bike/?utm_source=bayofquinte.bike&utm_medium=referral&utm_campaign=partnership" rel="noopener">hastings.bike</a>
 			</div>
 		</div>
+		{{^if on_tag}}
 		<ul class="hc-banner-routes">
 			{{#get "posts" filter="tag:{{slug}}+tag:[rambler,adventurer,epic,explorer]" order="featured desc, published_at desc" limit="3" include="tags" as |hastings_routes|}}
 			{{#foreach hastings_routes}}
@@ -45,5 +51,6 @@
 			{{/foreach}}
 			{{/get}}
 		</ul>
+		{{/if}}
 	</div>
 </section>
