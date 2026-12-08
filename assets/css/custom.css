@@ -1737,9 +1737,14 @@ h1, h2, h3, h4, h5, h6 {
    background-color: #fff;
 }
 
-/* Phone and tablet menu opens in the same green */
-.header-checkbox:checked ~ nav {
+/* Phone and tablet menu, and the desktop "more" dropdown, open in the same green */
+.header-checkbox:checked ~ nav,
+.header-nav-dropdown.is-active ul {
    background-color: var(--boq-green-deep);
+}
+
+.header-nav-dropdown svg {
+   fill: rgba(255, 255, 255, .92);
 }
 
 /* Wordmark: icon plus live text, as in the app */
