@@ -1,0 +1,49 @@
+{{!--
+	Hastings County banner on the Regions page (contract partner, "Wildly Hastings, Authentic").
+	The tag's own hero picture is shown whole, so the rider and the green chain-dot route line
+	read as the brand graphic, with the wordmark in the clear sky above the line. Under it a
+	deep purple band holds the pitch, the route count and the three newest Hastings routes.
+	Expects a hastings-county tag as context.
+--}}
+<section class="hc-banner" aria-labelledby="hc-banner-title">
+	<a class="hc-banner-picture" href="{{url}}" tabindex="-1" aria-hidden="true">
+		<img src="{{img_url feature_image size="l"}}"
+			srcset="{{img_url feature_image size="m"}} 600w, {{img_url feature_image size="l"}} 1000w, {{img_url feature_image size="xl"}} 1600w"
+			sizes="(min-width: 1500px) 1400px, 100vw"
+			width="1600" height="600" alt="" decoding="async">
+		<img class="hc-banner-mark" src="{{#if @custom.sponsor_logo}}{{@custom.sponsor_logo}}{{else}}{{asset "image/HC-wordmark.svg"}}{{/if}}" alt="" width="300" height="150">
+	</a>
+	<div class="hc-banner-band">
+		<div class="hc-banner-pitch">
+			<h2 id="hc-banner-title" class="hc-banner-title">{{#if description}}{{description}}{{else}}{{name}}{{/if}}</h2>
+			<p class="hc-banner-sub">{{t "Routes made with Hastings County."}}</p>
+			<div class="hc-banner-actions">
+				{{#get "posts" filter="tag:{{slug}}+tag:[rambler,adventurer,epic,explorer]" limit="1" as |count_posts pages|}}
+				<a href="{{../url}}" class="global-button hc-banner-cta">{{t "Discover our"}} {{pages.total}} {{t "routes"}}</a>
+				{{/get}}
+			</div>
+			<div class="hc-banner-links">
+				<a class="hc-banner-link" href="/gravel-hastings-county/">{{t "Gravel guide"}}</a>
+				<a class="hc-banner-link" href="/hastings-county-bike-weekend/">{{t "Weekend plan"}}</a>
+				<a class="hc-banner-link" href="https://hastings.bike/?utm_source=bayofquinte.bike&utm_medium=referral&utm_campaign=partnership" rel="noopener">hastings.bike</a>
+			</div>
+		</div>
+		<ul class="hc-banner-routes">
+			{{#get "posts" filter="tag:{{slug}}+tag:[rambler,adventurer,epic,explorer]" order="featured desc, published_at desc" limit="3" include="tags" as |hastings_routes|}}
+			{{#foreach hastings_routes}}
+			<li class="hc-route">
+				<a class="hc-route-link" href="{{url}}">
+					{{#if feature_image}}
+					<img class="hc-route-image" src="{{img_url feature_image size="s"}}" srcset="{{img_url feature_image size="s"}} 300w, {{img_url feature_image size="m"}} 600w" sizes="160px" width="300" height="200" alt="" loading="lazy" decoding="async">
+					{{/if}}
+					<span class="hc-route-text">
+						<span class="hc-route-title">{{title}}</span>
+						{{#foreach tags}}{{#match slug "rambler"}}<span class="hc-route-tier">{{name}}</span>{{else match slug "adventurer"}}<span class="hc-route-tier">{{name}}</span>{{else match slug "epic"}}<span class="hc-route-tier">{{name}}</span>{{else match slug "explorer"}}<span class="hc-route-tier">{{name}}</span>{{/match}}{{/foreach}}
+					</span>
+				</a>
+			</li>
+			{{/foreach}}
+			{{/get}}
+		</ul>
+	</div>
+</section>

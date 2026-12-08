@@ -1,99 +1,106 @@
 {{!< default}}
-{{#contentFor "custom_head"}}<link rel="stylesheet" type="text/css" href="{{asset "css/hubs.css"}}">{{/contentFor}}
+{{#contentFor "custom_head"}}<link rel="stylesheet" type="text/css" href="{{asset "css/home.css"}}"><link rel="stylesheet" type="text/css" href="{{asset "css/hubs.css"}}">{{/contentFor}}
 {{!--
-	Regions hub (choose "Tags" as the page template in Ghost).
-	- Heading and lede: the page's title and excerpt; the page's content, if any, sits under them.
-	- One card per county. Route counts are route posts: posts that carry a tier tag
-	  (rambler, adventurer, epic, explorer), not every post with the county tag.
-	- Start towns and ride themes are fixed lists of tag slugs (edit them below);
-	  docs/hubs.md explains why they are lists and not "every other tag".
+	Regions hub (choose "Tags" as the page template in Ghost). Built from the site's own
+	components so it keeps the brand: the Hastings "Wildly Hastings" banner, the county
+	cards with their icon pictures and sage counters, the route map, and the sage panel of
+	start towns. Every block leads to routes and, from there, to joining in the app.
+	Route counts are route posts (a county tag AND a tier tag), not every post in a tag.
+	See docs/hubs.md.
 --}}
 {{#post}}
-<header class="hub-intro">
+<header class="hub-intro hub-intro-regions">
 	<h1 class="hub-title global-title">{{title}}</h1>
-	<p class="hub-lede">{{#if custom_excerpt}}{{custom_excerpt}}{{else}}{{t "Gravel routes in four counties around the Bay of Quinte. Pick a county for its routes, a gravel guide and a weekend plan."}}{{/if}}</p>
+	<p class="hub-lede">{{#if custom_excerpt}}{{custom_excerpt}}{{else}}{{t "Gravel routes in four counties around the Bay of Quinte, ridden and named by locals. Pick a county, then take the route with you in the app."}}{{/if}}</p>
+	<div class="hub-actions">
+		<a class="global-button" href="{{@custom.app_url}}/join/?utm_source=bayofquinte.bike&utm_medium=regions_page&utm_content=intro_join">{{t "Join free for GPX and navigation"}}</a>
+		<a class="hub-actions-link global-underline" href="#route-map">{{t "See every route on the map"}}</a>
+	</div>
 </header>
 {{#if html}}
 <div class="hub-content post-content">{{content}}</div>
 {{/if}}
 {{/post}}
 
-<section class="hub-regions" aria-label="{{t "Counties"}}">
-	{{#get "tags" filter="slug:[prince-edward-county,hastings-county,lennox-addington-county,northumberland-county]" order="name asc" limit="4" as |regions|}}
+{{#get "tags" filter="slug:hastings-county" limit="1" as |featured|}}
+{{#foreach featured}}{{>hastings_banner}}{{/foreach}}
+{{/get}}
+
+<div class="loop-wrap hub-counties">
+	{{#get "tags" filter="slug:[prince-edward-county,lennox-addington-county,northumberland-county]" order="id asc" limit="3" as |regions|}}
 	{{#foreach regions}}
-	<article class="region-card">
-		<a class="region-card-image" href="{{url}}" tabindex="-1" aria-hidden="true">
-			{{#if feature_image}}
-			<picture>
-				<source type="image/avif"
-					srcset="{{img_url feature_image size="m" format="avif"}} 600w, {{img_url feature_image size="l" format="avif"}} 1000w"
-					sizes="(min-width: 1000px) 640px, 100vw">
-				<img
-					srcset="{{img_url feature_image size="m"}} 600w, {{img_url feature_image size="l"}} 1000w"
-					sizes="(min-width: 1000px) 640px, 100vw"
-					src="{{img_url feature_image size="m"}}"
-					width="600" height="400"
-					loading="lazy" decoding="async" alt="">
-			</picture>
-			{{/if}}
-		</a>
-		<div class="region-card-body">
-			{{#get "posts" filter="tag:{{slug}}+tag:[rambler,adventurer,epic,explorer]" order="featured desc, published_at desc" limit="4" as |routes pages|}}
-			<div class="region-card-head">
-				<h2 class="region-card-title global-title"><a href="{{../url}}" class="global-underline">{{../name}}</a></h2>
-				<p class="region-card-count"><strong>{{pages.total}}</strong> {{#match pages.total 1}}{{t "route"}}{{else}}{{t "routes"}}{{/match}}</p>
+	<div class="custom-element top loop-item global-box-shadow{{#if feature_image}} is-image{{/if}}">
+		<div class="custom-element-wrap loop-item-wrap">
+			<div class="loop-item-elements">
+				<a href="{{url}}" class="global-link" aria-label="{{name}}"></a>
+				{{#if feature_image}}
+				<div class="custom-element-image loop-item-image global-image">
+					{{>images/tag_feature_img}}
+				</div>
+				{{/if}}
 			</div>
-			{{#if ../description}}<p class="region-card-text">{{../description}}</p>{{/if}}
-			{{#if routes}}
-			<p class="region-card-routes">
-				{{#foreach routes}}<a href="{{url}}">{{title}}</a>{{#unless @last}}<span aria-hidden="true"> · </span>{{/unless}}{{/foreach}}
-			</p>
-			{{/if}}
+			{{#get "posts" filter="tag:{{slug}}+tag:[rambler,adventurer,epic,explorer]" limit="1" as |count_posts pages|}}
+			<div class="custom-element-content top loop-item-content">
+				<div class="custom-element-title-wrap">
+					<h2 class="loop-item-title global-title"><a href="{{../url}}" class="global-underline">{{../name}}</a></h2>
+				</div>
+				<div class="custom-element-counter top" title="{{pages.total}} {{t "routes"}}">
+					<span>{{pages.total}}</span><small>{{#match pages.total 1}}{{t "route"}}{{else}}{{t "routes"}}{{/match}}</small>
+				</div>
+			</div>
 			{{/get}}
-			<ul class="region-card-links">
-				<li><a class="region-card-primary" href="{{url}}">{{t "All routes"}}{{>icons/site/arrow_right}}</a></li>
+			<p class="hub-county-links">
 				{{#match slug "prince-edward-county"}}
-				<li><a href="/gravel-prince-edward-county/">{{t "Gravel guide"}}</a></li>
-				<li><a href="/prince-edward-county-bike-weekend/">{{t "Weekend plan"}}</a></li>
-				<li><a href="/bike-tours-rentals-prince-edward-county/">{{t "Tours and rentals"}}</a></li>
-				{{else match slug "hastings-county"}}
-				<li><a href="/gravel-hastings-county/">{{t "Gravel guide"}}</a></li>
-				<li><a href="/hastings-county-bike-weekend/">{{t "Weekend plan"}}</a></li>
+				<a href="/gravel-prince-edward-county/">{{t "Gravel guide"}}</a><a href="/prince-edward-county-bike-weekend/">{{t "Weekend plan"}}</a><a href="/bike-tours-rentals-prince-edward-county/">{{t "Tours & rentals"}}</a>
 				{{else match slug "lennox-addington-county"}}
-				<li><a href="/gravel-lennox-addington/">{{t "Gravel guide"}}</a></li>
-				<li><a href="/lennox-addington-bike-weekend/">{{t "Weekend plan"}}</a></li>
+				<a href="/gravel-lennox-addington/">{{t "Gravel guide"}}</a><a href="/lennox-addington-bike-weekend/">{{t "Weekend plan"}}</a>
 				{{else match slug "northumberland-county"}}
-				<li><a href="/gravel-northumberland-county/">{{t "Gravel guide"}}</a></li>
-				<li><a href="/northumberland-bike-weekend/">{{t "Weekend plan"}}</a></li>
+				<a href="/gravel-northumberland-county/">{{t "Gravel guide"}}</a><a href="/northumberland-bike-weekend/">{{t "Weekend plan"}}</a>
 				{{/match}}
-			</ul>
-			{{#match slug "hastings-county"}}
-			<p class="region-card-partner">{{t "Routes made with Hastings County."}} <a href="https://hastings.bike/?utm_source=bayofquinte.bike&utm_medium=referral&utm_campaign=partnership" rel="noopener">hastings.bike</a></p>
-			{{/match}}
+			</p>
 		</div>
-	</article>
+	</div>
 	{{/foreach}}
 	{{/get}}
-</section>
+</div>
 
-<section class="hub-chips" aria-labelledby="hub-towns">
-	<h2 id="hub-towns" class="hub-chips-title">{{t "Start towns"}}</h2>
-	{{#get "tags" filter="slug:[belleville,quinte-west,stirling,tweed,read,tyendinaga]" include="count.posts" order="name asc" limit="20" as |towns|}}
-	<ul class="hub-chip-list">
+{{>featured_route_embed}}
+
+<div class="global-heading hub-towns-heading">
+	<h3>{{t "Start towns"}}</h3>
+</div>
+<div class="special-section hub-towns">
+	<div class="special-section-content">
+		{{#get "tags" filter="slug:[belleville,quinte-west,stirling,tweed,read,tyendinaga]" include="count.posts" order="name asc" limit="20" as |towns|}}
 		{{#foreach towns}}
-		<li><a class="hub-chip" href="{{url}}">{{name}} <span class="hub-chip-count">{{count.posts}}</span></a></li>
+		<a href="{{url}}" class="custom-element bottom">
+			<div class="custom-element-content bottom">
+				<h2>{{name}}</h2>
+				<div class="custom-element-counter bottom"><span>{{count.posts}}</span></div>
+			</div>
+		</a>
 		{{/foreach}}
-	</ul>
-	{{/get}}
-	<h2 class="hub-chips-title">{{t "Ride for"}}</h2>
-	{{#get "tags" filter="slug:[wineries,breweries,millennium-trail]" include="count.posts" order="name asc" limit="10" as |themes|}}
-	<ul class="hub-chip-list">
+		{{/get}}
+	</div>
+</div>
+
+<div class="global-heading hub-towns-heading">
+	<h3>{{t "Ride for"}}</h3>
+</div>
+<div class="special-section hub-towns">
+	<div class="special-section-content">
+		{{#get "tags" filter="slug:[breweries,wineries,millennium-trail]" include="count.posts" order="name asc" limit="10" as |themes|}}
 		{{#foreach themes}}
-		<li><a class="hub-chip" href="{{url}}">{{name}} <span class="hub-chip-count">{{count.posts}}</span></a></li>
+		<a href="{{url}}" class="custom-element bottom">
+			<div class="custom-element-content bottom">
+				<h2>{{name}}</h2>
+				<div class="custom-element-counter bottom"><span>{{count.posts}}</span></div>
+			</div>
+		</a>
 		{{/foreach}}
-	</ul>
-	{{/get}}
-	<p class="hub-chips-note">{{t "Numbers are posts with that tag."}}</p>
-</section>
+		{{/get}}
+	</div>
+</div>
+<p class="hub-chips-note">{{t "Counts in the panels are posts with that tag."}}</p>
 
 {{>join_cta}}
