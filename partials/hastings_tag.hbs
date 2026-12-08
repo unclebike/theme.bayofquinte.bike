@@ -1,0 +1,135 @@
+{{!--
+	Hastings County tag page (contract partner, "Wildly Hastings, Authentic").
+	Expects the hastings-county tag as context. Built from Adam's approved mock-up (2026-12-08).
+	The page leads into the app: every route card, the map and the closing panel hand off to
+	app.boq.bike, tagged utm_medium=hastings_tag with utm_content naming the spot.
+
+	Order: hero with totals -> map -> tier chips + route cards -> start towns -> partner band ->
+	stories and events -> app panel. Route numbers, shapes and peppers come from the app's public
+	route files (assets/js/hastings-tag.js); without JavaScript the cards still show photo,
+	tier, name, town and link to the route post.
+--}}
+<section class="ht-hero" aria-labelledby="ht-title">
+	{{#if feature_image}}
+	<img class="ht-hero-img" src="{{img_url feature_image size="xl" format="webp"}}"
+		srcset="{{img_url feature_image size="m" format="webp"}} 600w, {{img_url feature_image size="l" format="webp"}} 1000w, {{img_url feature_image size="xl" format="webp"}} 1600w, {{img_url feature_image size="xxl" format="webp"}} 2000w"
+		sizes="100vw" width="2000" height="800" alt="" fetchpriority="high" decoding="async">
+	{{/if}}
+	<div class="ht-hero-inner">
+		<div class="ht-hero-copy">
+			<img class="ht-mark" src="{{#if @custom.sponsor_logo}}{{@custom.sponsor_logo}}{{else}}{{asset "image/HC-wordmark.svg"}}{{/if}}" alt="{{t "Wildly Hastings, Authentic"}}" width="300" height="150">
+			<h1 id="ht-title" class="ht-title">{{#if description}}{{description}}{{else}}{{name}}{{/if}}</h1>
+			<p class="ht-sub">{{#get "posts" filter="tag:hastings-county+tag:[rambler,adventurer,epic,explorer]" limit="1" fields="id" as |c route_pages|}}{{route_pages.total}}{{/get}} {{t "routes mapped and ridden by locals, made with Hastings County."}}</p>
+			<div class="ht-actions">
+				<a class="ht-pill is-yellow" href="{{@custom.app_url}}/join/?utm_source=bayofquinte.bike&utm_medium=hastings_tag&utm_content=hero_join">{{t "Join free and ride them in the app"}}</a>
+				<a class="ht-pill is-outline" href="#ht-find">{{t "Find your ride"}} <span aria-hidden="true">↓</span></a>
+			</div>
+		</div>
+		<dl class="ht-stats">
+			<div class="ht-stat"><dt>{{t "routes"}}</dt><dd>{{#get "posts" filter="tag:hastings-county+tag:[rambler,adventurer,epic,explorer]" limit="1" fields="id" as |c route_pages|}}{{route_pages.total}}{{/get}}</dd></div>
+			<div class="ht-stat" data-stat="km" hidden><dt>{{t "km of road"}}</dt><dd></dd></div>
+			<div class="ht-stat" data-stat="climb" hidden><dt>{{t "m of climbing"}}</dt><dd></dd></div>
+			<div class="ht-stat" data-stat="towns" hidden><dt>{{t "start towns"}}</dt><dd></dd></div>
+		</dl>
+	</div>
+</section>
+
+<section id="ht-find" class="ht-section" aria-labelledby="ht-find-title" data-app="{{@custom.app_url}}">
+	<div class="ht-head">
+		<h2 id="ht-find-title" class="ht-h2">{{t "Find your Hastings ride"}}</h2>
+		<p>{{t "Every route on one map. Tap a tier to narrow it down, then open the route in the app for turn-by-turn directions."}}</p>
+	</div>
+	<div class="ht-map">
+		<a class="ht-map-img" href="{{@custom.app_url}}/routes/?utm_source=bayofquinte.bike&utm_medium=hastings_tag&utm_content=map_image">
+			<picture>
+				<source media="(max-width: 600px)" srcset="{{asset "images/hastings-map-800.webp"}}" width="800" height="800">
+				<img src="{{asset "images/hastings-map-1600.webp"}}" width="1600" height="800" loading="lazy" decoding="async" alt="{{t "Map of the Hastings County routes between Belleville, Stirling, Tweed and Marmora"}}">
+			</picture>
+		</a>
+		<div class="ht-map-cap">
+			<p>{{t "From the Trent River to the Tweed hills. The Hella Hastings 350 carries on off the top of the map, far into the north of the county."}}</p>
+			<a class="ht-pill is-yellow" href="{{@custom.app_url}}/routes/?utm_source=bayofquinte.bike&utm_medium=hastings_tag&utm_content=map_button">{{t "Open the live map in the app"}}</a>
+		</div>
+		<p class="ht-credit">© <a href="https://www.mapbox.com/about/maps/">Mapbox</a> © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></p>
+	</div>
+
+	<div class="ht-chips" role="group" aria-label="{{t "Filter routes by tier"}}">
+		<button type="button" class="ht-chip is-on" data-tier="all" aria-pressed="true">{{t "All"}} <span>{{#get "posts" filter="tag:hastings-county+tag:[rambler,adventurer,epic,explorer]" limit="1" fields="id" as |c route_pages|}}{{route_pages.total}}{{/get}}</span></button>
+		{{#get "posts" filter="tag:hastings-county+tag:rambler" limit="1" fields="id" as |p pages|}}{{#if pages.total}}<button type="button" class="ht-chip" data-tier="rambler" aria-pressed="false">Rambler <span>{{pages.total}}</span></button>{{/if}}{{/get}}
+		{{#get "posts" filter="tag:hastings-county+tag:adventurer" limit="1" fields="id" as |p pages|}}{{#if pages.total}}<button type="button" class="ht-chip" data-tier="adventurer" aria-pressed="false">Adventurer <span>{{pages.total}}</span></button>{{/if}}{{/get}}
+		{{#get "posts" filter="tag:hastings-county+tag:explorer" limit="1" fields="id" as |p pages|}}{{#if pages.total}}<button type="button" class="ht-chip" data-tier="explorer" aria-pressed="false">Explorer <span>{{pages.total}}</span></button>{{/if}}{{/get}}
+		{{#get "posts" filter="tag:hastings-county+tag:epic" limit="1" fields="id" as |p pages|}}{{#if pages.total}}<button type="button" class="ht-chip" data-tier="epic" aria-pressed="false">Epic <span>{{pages.total}}</span></button>{{/if}}{{/get}}
+	</div>
+	<p class="ht-tierline" aria-live="polite">{{t "Sorted from easiest to longest. Every route is free to ride."}}</p>
+
+	<div class="ht-grid">
+		{{#get "posts" filter="tag:hastings-county+tag:rambler" limit="100" include="tags" as |tier_posts|}}{{#foreach tier_posts}}{{> "hastings_route_card" tier="rambler" tier_name="Rambler"}}{{/foreach}}{{/get}}
+		{{#get "posts" filter="tag:hastings-county+tag:adventurer" limit="100" include="tags" as |tier_posts|}}{{#foreach tier_posts}}{{> "hastings_route_card" tier="adventurer" tier_name="Adventurer"}}{{/foreach}}{{/get}}
+		{{#get "posts" filter="tag:hastings-county+tag:explorer" limit="100" include="tags" as |tier_posts|}}{{#foreach tier_posts}}{{> "hastings_route_card" tier="explorer" tier_name="Explorer"}}{{/foreach}}{{/get}}
+		{{#get "posts" filter="tag:hastings-county+tag:epic" limit="100" include="tags" as |tier_posts|}}{{#foreach tier_posts}}{{> "hastings_route_card" tier="epic" tier_name="Epic"}}{{/foreach}}{{/get}}
+	</div>
+</section>
+
+<section class="ht-section ht-towns" aria-labelledby="ht-towns-title" hidden>
+	<h2 id="ht-towns-title" class="ht-h2">{{t "Start from town"}}</h2>
+	<p>{{t "Park, grab a coffee, roll out. Each tile shows the shapes of the loops that leave from there."}}</p>
+	<div class="ht-town-grid"></div>
+</section>
+
+<section class="ht-partner" aria-labelledby="ht-partner-title">
+	<div class="ht-partner-inner">
+		<div class="ht-partner-pic">
+			{{#get "posts" filter="slug:ridge-to-ridge" limit="1" as |pic_post|}}{{#foreach pic_post}}{{#if feature_image}}<img class="ht-partner-photo" src="{{img_url feature_image size="l" format="webp"}}" width="1000" height="750" loading="lazy" decoding="async" alt="{{t "Riders on the Ridge to Ridge route"}}">{{/if}}{{/foreach}}{{/get}}
+			<img class="ht-partner-mark" src="{{#if @custom.sponsor_logo}}{{@custom.sponsor_logo}}{{else}}{{asset "image/HC-wordmark.svg"}}{{/if}}" alt="" width="300" height="150" loading="lazy">
+		</div>
+		<div>
+			<h2 id="ht-partner-title" class="ht-h2">{{t "Made with Hastings County"}}</h2>
+			<p>{{t "BOQ.BIKE builds these routes with Hastings County: scouted on the ground, signed where it counts, and kept up to date in the app so riders get today's roads, not last year's."}}</p>
+			<div class="ht-partner-links">
+				<a class="ht-plink" href="/gravel-hastings-county/"><b>{{t "Gravel guide"}}</b><span>{{t "What to expect on Hastings gravel"}}</span></a>
+				<a class="ht-plink" href="/hastings-county-bike-weekend/"><b>{{t "Weekend plan"}}</b><span>{{t "Where to stay, eat and ride"}}</span></a>
+				<a class="ht-plink" href="https://hastings.bike/?utm_source=bayofquinte.bike&utm_medium=referral&utm_campaign=partnership" rel="noopener"><b>hastings.bike</b><span>{{t "The county's own cycling site"}}</span></a>
+			</div>
+		</div>
+	</div>
+</section>
+
+{{#get "posts" filter="tag:hastings-county+tag:-[rambler,adventurer,epic,explorer]" limit="4" include="tags" as |story_posts|}}
+{{#if story_posts}}
+<section class="ht-section" aria-labelledby="ht-stories-title">
+	<div class="ht-head">
+		<h2 id="ht-stories-title" class="ht-h2">{{t "Stories and events"}}</h2>
+		<p>{{t "Ride reports, partner news and what's on in Hastings."}}</p>
+	</div>
+	<div class="ht-stories">
+		{{#foreach story_posts}}
+		<a class="ht-story" href="{{url}}">
+			{{#if feature_image}}<img src="{{img_url feature_image size="m" format="webp"}}" width="600" height="450" loading="lazy" decoding="async" alt="">{{/if}}
+			<span class="ht-story-kind">{{#has tag="events"}}{{t "Event"}}{{else}}{{#has tag="guides"}}{{t "Guide"}}{{else}}{{t "Story"}}{{/has}}{{/has}}</span>
+			<span class="ht-story-title">{{title}}</span>
+		</a>
+		{{/foreach}}
+	</div>
+</section>
+{{/if}}
+{{/get}}
+
+<section class="ht-section" aria-labelledby="ht-app-title">
+	<div class="ht-app">
+		<div class="ht-app-copy">
+			<h2 id="ht-app-title" class="ht-h2">{{t "Every Hastings route, in your pocket"}}</h2>
+			<ul>
+				<li>{{t "Turn-by-turn directions through Ride with GPS, so you never miss the gravel turn-off."}}</li>
+				<li>{{t "Elevation, stops and the technical rating before you leave the car."}}</li>
+				<li>{{t "Group rides and events from the BOQ.BIKE club, near you."}}</li>
+			</ul>
+			<a class="ht-pill is-yellow" href="{{@custom.app_url}}/join/?utm_source=bayofquinte.bike&utm_medium=hastings_tag&utm_content=app_panel">{{t "Join the BOQ.BIKE club free"}}</a>
+			<p class="ht-fine">{{t "You'll need a Ride with GPS login. That's the whole catch."}}</p>
+		</div>
+		<div class="ht-phone">
+			<img src="{{asset "images/app-route-preview.webp"}}" width="780" height="1040" loading="lazy" decoding="async" alt="{{t "A route page in the BOQ.BIKE app"}}">
+		</div>
+	</div>
+</section>
+
+<script src="{{asset "js/hastings-tag.js"}}" defer></script>

@@ -5,6 +5,9 @@
 			{{#if @site.description}}
 			<p class="footer-description">{{@site.description}}</p>
 			{{/if}}
+			{{#if @site.paid_members_enabled}}
+			<a class="footer-gift" href="#/portal/gift" data-portal="gift">{{t "Gift a Supporter year"}} <span aria-hidden="true">→</span></a>
+			{{/if}}
 		</div>
 		<div class="footer-nav">
 			{{#if @site.secondary_navigation}}
@@ -12,12 +15,13 @@
 			{{/if}}
 		</div>
 		<div id="icons" class="footer-icons">
-			{{#if @site.facebook}}
-			<a href="{{social_url type="facebook"}}" aria-label="link Facebook">{{>icons/social/facebook}}</a>
-			{{/if}}
-			{{#if @site.twitter}}
-			<a href="{{social_url type="twitter"}}" aria-label="link X">{{>icons/social/x}}</a>
-			{{/if}}
+			{{!-- Every account set in Ghost (Settings > General > Social accounts):
+			      Instagram, Facebook, X, YouTube, Bluesky, Threads, LinkedIn,
+			      Mastodon, TikTok. Icon comes from partials/icons/social/<type>.hbs;
+			      a platform without an icon falls back to a plain link icon. --}}
+			{{#social_accounts @site}}
+			<a href="{{href}}" target="_blank" rel="noopener" aria-label="{{name}}">{{#> (concat "icons/social/" type)}}{{>icons/site/link}}{{/undefined}}</a>
+			{{/social_accounts}}
 			{{>footer_icons}}
 		</div>
 	</div>

@@ -1,7 +1,8 @@
 {{!< default}}
 {{#tag}}
-	{{#match slug "~" "hastings-county"}}
-		{{> "featured_region"}}
+	{{#match slug "hastings-county"}}
+		{{#contentFor "custom_head"}}<link rel="stylesheet" type="text/css" href="{{asset "css/hubs.css"}}">{{/contentFor}}
+		{{> "hastings_tag"}}
 	{{else}}
 		<div class="archive-section">
 			<div class="archive-wrap archive-alternate{{#if feature_image}} is-cover{{/if}}">
@@ -32,5 +33,7 @@
 
 {{/tag}}
 
+{{#match tag.slug "hastings-county"}}{{else}}
 {{> "loop"}}
 {{pagination}}
+{{/match}}
