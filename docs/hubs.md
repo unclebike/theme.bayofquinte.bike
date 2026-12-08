@@ -25,3 +25,25 @@ Built from the site's own components so it keeps the brand, top to bottom:
 ## Link tagging
 
 Links from the Events page into the app carry `utm_source=bayofquinte.bike&utm_medium=events_page&utm_content=<slot>` (`hero_calendar`, `hero_join`, `upcoming_empty`), so the app can credit which spot sent a join or RSVP. The shared join box (`partials/join_cta.hbs`) is untagged.
+
+## Hastings County tag page (/tag/hastings-county/)
+
+`tag.hbs` hands the hastings-county tag to `partials/hastings_tag.hbs` (other tags keep the
+normal archive). Built from the mock-up Adam approved on 2026-12-08. Order: full-width Wildly
+Hastings hero with totals, map, tier chips and route cards (`partials/hastings_route_card.hbs`),
+start-town tiles, the "Made with Hastings County" band, stories and events, and the app panel.
+Every app link is tagged `utm_medium=hastings_tag` with `utm_content` naming the spot (or the
+route's slug on route cards).
+
+- Route numbers, gravel share, peppers and the route outlines come from the app's public
+  `/route-tracks/<id>.json` files, read by `assets/js/hastings-tag.js` (same rules as the
+  route pages). The route id is the first ridewithgps.com/routes link in the post (read through
+  the public Content API Ghost's search uses), else the club route whose name matches the title.
+  Without JavaScript the cards still show photo, tier, name and town and link to the post.
+- Hero totals for km and climbing only appear when every route loaded, so they never undercount.
+- The map is a still picture (`assets/images/hastings-map-1600.webp` and `-800.webp`): a Mapbox
+  Static Images render of the Hastings routes in the site's map style, made 2026-12-08. Redraw
+  it when Hastings routes are added. The app panel picture is `assets/images/app-route-preview.webp`
+  (Boonie Boon in the app, phone width).
+- Town tiles use the same town tags as the Regions page (stirling, tweed, read, quinte-west,
+  belleville, tyendinaga).

@@ -1,0 +1,28 @@
+{{!--
+	One route card on the Hastings tag page. Context: a route post. Params: tier, tier_name.
+	assets/js/hastings-tag.js fills in the numbers, gravel bar, peppers, route shape and the
+	app button from the route's public file in the app; until then (or without JavaScript)
+	the card is a plain link to the route post.
+--}}
+<article class="ht-card" data-tier="{{tier}}" data-slug="{{slug}}" data-title="{{title}}" data-url="{{url}}">
+	<a class="ht-card-photo" href="{{url}}" tabindex="-1" aria-hidden="true">
+		{{#if feature_image}}
+		<img src="{{img_url feature_image size="m" format="webp"}}"
+			srcset="{{img_url feature_image size="s" format="webp"}} 300w, {{img_url feature_image size="m" format="webp"}} 600w, {{img_url feature_image size="l" format="webp"}} 1000w"
+			sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 400px"
+			width="600" height="400" loading="lazy" decoding="async" alt="">
+		{{/if}}
+		<span class="ht-card-tier is-{{tier}}">{{tier_name}}</span>
+		<span class="ht-card-shape"></span>
+	</a>
+	<div class="ht-card-body">
+		<h3 class="ht-card-title"><a href="{{url}}">{{title}}</a></h3>
+		<p class="ht-card-meta">{{#foreach tags}}{{#match slug "stirling"}}<span class="ht-town" data-town="{{slug}}">{{name}}</span>{{else match slug "tweed"}}<span class="ht-town" data-town="{{slug}}">{{name}}</span>{{else match slug "read"}}<span class="ht-town" data-town="{{slug}}">{{name}}</span>{{else match slug "quinte-west"}}<span class="ht-town" data-town="{{slug}}">{{name}}</span>{{else match slug "belleville"}}<span class="ht-town" data-town="{{slug}}">{{name}}</span>{{else match slug "tyendinaga"}}<span class="ht-town" data-town="{{slug}}">{{name}}</span>{{/match}}{{/foreach}}<span class="ht-loop"></span></p>
+		<div class="ht-card-facts" hidden>
+			<p class="ht-card-nums"><b class="km"></b> km <b class="up"></b> m up <b class="gr"></b> gravel</p>
+			<div class="ht-card-gravel"><span></span></div>
+			<div class="ht-card-rate"><span class="ht-lbl">{{t "Technical"}}</span><span class="ht-icons" role="img"></span></div>
+		</div>
+		<a class="ht-card-app" href="{{url}}">{{t "Read about this route"}}</a>
+	</div>
+</article>
