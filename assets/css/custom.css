@@ -1157,14 +1157,269 @@ ______________________________________________________________*/
   .hero-sponsor {
     min-height: 50vh;
   }
-  
+
   .hero-sponsor-content h1 {
     font-size: clamp(1.5rem, 6vw, 2.5rem);
   }
-  
+
   .hero-sponsor-meta {
     flex-direction: column;
     align-items: center;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Google Form Integration
+   -------------------------------------------------------------------------- */
+
+/* Hidden state for multi-step */
+.gf-hidden {
+  display: none !important;
+}
+
+/* Loading skeleton */
+.gf-loading {
+  padding: 30px;
+  border-radius: var(--border-radius);
+  background-color: var(--color-one);
+}
+.gf-skeleton .skeleton {
+  border-radius: 4px;
+  background: var(--color-five);
+  animation: gf-shimmer 1.5s infinite ease-in-out;
+}
+.skeleton-title { height: 28px; width: 60%; margin-bottom: 12px; }
+.skeleton-text { height: 16px; width: 80%; margin-bottom: 24px; }
+.skeleton-field { height: 44px; width: 100%; margin-bottom: 16px; }
+.skeleton-button { height: 44px; width: 140px; margin-top: 8px; }
+@keyframes gf-shimmer {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.7; }
+}
+
+/* Form card */
+.gf-card {
+  border-radius: var(--border-radius);
+  background-color: var(--color-one);
+  padding: 30px;
+  margin-bottom: 20px;
+  transition: all 0.3s ease;
+}
+.gf-card--active {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Completed card */
+.gf-card--completed {
+  padding: 20px 30px;
+  background-color: var(--color-two);
+}
+.gf-completed {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.gf-completed-icon {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  color: var(--ghost-accent-color);
+}
+.gf-completed-icon svg {
+  width: 100%;
+  height: 100%;
+}
+.gf-completed-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.gf-completed-step {
+  font-size: 11px;
+  font-weight: var(--font-weight-secondary-bolder);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+.gf-completed-title {
+  font-size: 16px;
+  font-weight: var(--font-weight-primary-regular);
+}
+
+/* Progress indicator */
+.gf-progress {
+  font-size: 11px;
+  font-weight: var(--font-weight-secondary-bolder);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  opacity: 0.6;
+}
+
+/* Form header */
+.gf-header {
+  margin-bottom: 24px;
+}
+.gf-title {
+  font-size: clamp(1.4rem, 3vw, 1.8rem);
+  line-height: 1.3;
+  margin: 0 0 8px;
+}
+.gf-description {
+  font-size: 15px;
+  opacity: 0.7;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Fields */
+.gf-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.gf-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.gf-label {
+  font-size: 14px;
+  font-weight: var(--font-weight-secondary-bolder);
+  letter-spacing: 0.3px;
+}
+.gf-required {
+  color: var(--ghost-accent-color);
+}
+.gf-field-desc {
+  font-size: 13px;
+  opacity: 0.6;
+  margin: 0 0 4px;
+}
+
+/* Text inputs */
+.gf-input,
+.gf-textarea,
+.gf-select {
+  font-family: var(--font-family-secondary);
+  font-size: 15px;
+  display: block;
+  width: 100%;
+  padding: 10px 14px;
+  color: var(--color-font-one);
+  border: 2px solid var(--color-five);
+  border-radius: var(--border-radius-small);
+  background-color: var(--color-body);
+  box-sizing: border-box;
+  transition: border-color 0.15s ease;
+  outline: none;
+}
+.gf-input:focus,
+.gf-textarea:focus,
+.gf-select:focus {
+  border-color: var(--ghost-accent-color);
+}
+.gf-textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+.gf-select {
+  cursor: pointer;
+}
+
+/* Radio & checkbox groups */
+.gf-radio-group,
+.gf-checkbox-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.gf-radio-label,
+.gf-checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  cursor: pointer;
+  padding: 8px 12px;
+  border-radius: var(--border-radius-small);
+  border: 2px solid var(--color-five);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.gf-radio-label:hover,
+.gf-checkbox-label:hover {
+  border-color: var(--ghost-accent-color);
+}
+.gf-radio:checked + .gf-radio-text,
+.gf-checkbox:checked + .gf-checkbox-text {
+  font-weight: var(--font-weight-secondary-bolder);
+}
+.gf-radio-label:has(:checked),
+.gf-checkbox-label:has(:checked) {
+  border-color: var(--ghost-accent-color);
+  background-color: color-mix(in srgb, var(--ghost-accent-color) 10%, transparent);
+}
+
+/* Submit button */
+.gf-submit {
+  margin-top: 24px;
+}
+.gf-btn {
+  font-family: var(--font-family-primary);
+  font-size: 15px;
+  font-weight: var(--font-weight-primary-regular);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 140px;
+  padding: 12px 28px;
+  cursor: pointer;
+  color: var(--color-white);
+  border: 0;
+  border-radius: var(--border-radius);
+  background-color: var(--ghost-accent-color);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+.gf-btn:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+.gf-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+.gf-btn.loading {
+  opacity: 0.7;
+}
+.gf-btn.error {
+  background-color: #c0392b;
+}
+
+/* Fallback iframe */
+.gf-fallback-wrap {
+  position: relative;
+  width: 100%;
+  padding-bottom: 80%;
+}
+.gf-iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: var(--border-radius);
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .gf-card {
+    padding: 20px 16px;
+  }
+  .gf-radio-label,
+  .gf-checkbox-label {
+    padding: 10px;
   }
 }
 /* --------------------------------------------------------------------------
@@ -1291,6 +1546,12 @@ ______________________________________________________________*/
 
 .dark-mode .post-content .route-facts {
    background-color: var(--color-one);
+}
+
+@media (prefers-color-scheme: dark) {
+   .auto-dark-mode .post-content .route-facts {
+      background-color: var(--color-one);
+   }
 }
 
 .post-content .route-facts h2 {
