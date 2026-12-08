@@ -1,6 +1,20 @@
-{{!-- Join call to action: sends readers to sign up in the BOQ.BIKE app (app_url in theme settings) --}}
+{{!-- Join call to action, by reader:
+      visitors: join the BOQ.BIKE club in the app;
+      free members (they read the newsletter): take it from reading to riding;
+      Supporters: thank you, and the app for the next ride.
+      Links carry utm_content so the app can tell the three apart. --}}
 <aside class="join-cta">
+{{#if @member.paid}}
+	<h2 class="join-cta-title">{{t "Thanks for backing the routes"}}</h2>
+	<p class="join-cta-text">{{t "Your support keeps every route on this site free. See who's riding next and say you're coming in the BOQ.BIKE app."}}</p>
+	<a class="global-button" href="{{@custom.app_url}}/?utm_source=bayofquinte.bike&utm_medium=site&utm_content=join_cta_supporter">{{t "Open the app"}}</a>
+{{else if @member}}
+	<h2 class="join-cta-title">{{t "Now ride it with us"}}</h2>
+	<p class="join-cta-text">{{t "You're getting the stories. Join the BOQ.BIKE club in the app for the GPX, turn-by-turn navigation and the next group ride. It's free."}}</p>
+	<a class="global-button" href="{{@custom.app_url}}/join/?utm_source=bayofquinte.bike&utm_medium=site&utm_content=join_cta_member">{{t "Join the club in the app"}}</a>
+{{else}}
 	<h2 class="join-cta-title">{{t "Ride with BOQ.BIKE"}}</h2>
 	<p class="join-cta-text">{{t "Membership is free. Join the club in the BOQ.BIKE app for GPX downloads, turn-by-turn navigation, ridden-route badges and event sign-ups."}}</p>
 	<a class="global-button" href="{{@custom.app_url}}/join/?utm_source=bayofquinte.bike&utm_medium=site&utm_content=join_cta">{{t "Join free in the app"}}</a>
+{{/if}}
 </aside>
