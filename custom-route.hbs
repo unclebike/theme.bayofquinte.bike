@@ -1,20 +1,27 @@
 {{!< default}}
+{{!--
+	Route template: the findable front door for one route, built to lead into
+	the route's page in the BOQ.BIKE app. assets/js/route-page.js fills the
+	card (map, numbers, donuts, peppers) and the elevation / stops / turns
+	sections from the app's public route file. Notes: docs/route-pages.md
+--}}
 
 {{#contentFor "custom_head"}}
+<link rel="stylesheet" type="text/css" href="{{asset "css/route.css"}}">
 <link rel="preconnect" href="https://api.mapbox.com">
 <link rel="preconnect" href="https://tiles.mapbox.com">
 <link href="https://api.mapbox.com/mapbox-gl-js/v3.0.1/mapbox-gl.css" rel="stylesheet">
 {{/contentFor}}
 
 {{#contentFor "custom_scripts"}}
-<script src="{{asset "js/route-stats.js"}}"></script>
+<script src="{{asset "js/route-page.js"}}" defer></script>
 {{/contentFor}}
 
 {{#post}}
 {{#if access}}
 <progress class="post-progress"></progress>
 {{/if}}
-<article class="post-section">
+<article class="post-section route-page">
 	<div class="post-header{{#if feature_image}} is-image{{/if}}">
 		{{#if feature_image}}
 		<div class="post-image global-image">
@@ -28,22 +35,7 @@
 				<div class="post-tags global-tags">{{tags separator=""}}</div>
 				{{/if}}
 				<h1 class="post-title global-title">{{title}}</h1>
-				<div class="global-meta">
-					<time datetime="{{date format="YYYY-MM-DD"}}"> {{#if @custom.show_author}}{{date published_at timeago="true"}}{{else}}{{date published_at format="LL"}}{{/if}}</time>
-					{{#if @custom.show_author}}
-					{{t "by"}}
-					{{#has author="count:1"}}
-					{{authors}}
-					{{else has author="count:2"}}
-					{{authors separator=(t " & ")}}
-					{{else has author="count:3"}}
-					{{authors to="2"}} {{t "and"}} {{authors from="3"}}
-					{{else has author="count:>3"}}
-					{{authors}}
-					{{/has}}
-					{{/if}}
-					&#8226; {{reading_time minute=(t "1 minute read") minutes=(t "% minutes read")}}
-				</div>
+				<div class="global-meta">{{#if @custom.show_author}}{{t "Scouted by"}} {{authors}}{{/if}}</div>
 				{{#if custom_excerpt}}
 				<p class="post-excerpt">
 					{{custom_excerpt}}
@@ -54,9 +46,26 @@
 	</div>
 	<div class="post-content{{^if access}} global-no-access{{/if}}">
 		{{#if access}}
-		<div class="route-stats-placeholder"></div>
+		<div class="route-stats-placeholder">
+			<a class="global-button" href="https://app.boq.bike/routes/?ref=bayofquinte.bike" data-route-app-link="button">{{t "Ride this with the club"}}</a>
+		</div>
 		{{content}}
-		{{>join_cta}}
+		<div class="route-sections" data-route-sections></div>
+		<aside class="join-cta route-ride-it">
+			<h2 class="join-cta-title">{{t "Ride {title} with the club" title=title}}</h2>
+			<p class="join-cta-text">{{t "Membership is free. In the BOQ.BIKE app you get:"}}</p>
+			<ul class="join-cta-list">
+				<li>{{t "The GPX, and turn-by-turn on your phone, Garmin, Wahoo or Karoo"}}</li>
+				<li>{{t "A badge once you've ridden it"}}</li>
+				<li>{{t "Group rides on this route and nearby"}}</li>
+			</ul>
+			<a class="global-button" href="https://app.boq.bike/routes/?ref=bayofquinte.bike" data-route-app-link="footer">{{t "Ride this with the club"}}</a>
+			<details class="route-fine-print">
+				<summary>{{t "Ride at your own risk. Check conditions before you go, obey the law, and respect private land."}} <span>{{t "Fine print"}}</span></summary>
+				<p>By participating in any offline arranged ride or activity, you, your heirs, executors, administrators and representatives do hereby agree and will absolve and hold harmless BayOfQuinte.Bike organizers, it's corporate sponsors, cooperating organizations, and any other parties connected with this web site in any way together with their respective successors from and against any blame and liability for any and all losses, damages, rights, claims, and actions of any kind including, without limitation, personal injuries, death, and property damage, or any other damage of any kind whatsoever either directly or indirectly related to or arising from your participation in any such offline BayOfQuinte.Bike organizers arranged ride or activity.</p>
+				<p>User assumes all risk and liability for any action in relations to usage of information and routes on bayofquinte.bike, including if actions result in injury, death, loss or damage of personal property or other complications. BayOfQuinte.Bike, its partners, associates, and contributors accept no liability. Route information and advice is provided as a planning resource only, and is not guaranteed to be accurate or complete, and in no way should replace your own due diligence, research, and safety precautions. All users are advised to check current conditions before embarking on any route, including weather, surface conditions and closures. Riders should obey all laws including public and private land usage restrictions and guidelines and carry adequate safety and navigational equipment.</p>
+			</details>
+		</aside>
 		{{>post_share}}
 		{{else}}
 		{{#if html}}
@@ -69,8 +78,7 @@
 	</div>
 </article>
 {{#if access}}
-{{>post_related}}
-{{>post_nextprev}}
+{{>route_more}}
 <div class="comments-section">
 	<div class="comments-wrap">
 		{{#if @custom.disqus_shortname}}
@@ -82,6 +90,5 @@
 </div>
 {{else}}
 {{>post_public}}
-{{>post_nextprev}}
 {{/if}}
 {{/post}}
