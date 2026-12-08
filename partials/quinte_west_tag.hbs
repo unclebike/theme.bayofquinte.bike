@@ -1,0 +1,48 @@
+{{!--
+	Quinte West tag page body (/tag/quinte-west/), under the normal archive header from tag.hbs.
+	Deliberately plain for now (Adam, 2026-12-08: "don't overdo the aesthetic YET because we want
+	to sell it to them"). It uses the site's own archive and loop components only: no custom hero,
+	map or partner band. The full treatment (like /tag/hastings-county/) is what we pitch to the city.
+
+	1. Route posts: tag quinte-west AND a tier tag (same rule as the Regions page counts).
+	2. Club routes with no post yet: a fixed list of Ride with GPS club routes that start in or ride
+	   10 km or more through the City of Quinte West (checked against the OpenStreetMap city boundary,
+	   2026-12-08). Update the list when a route gets a post (then it moves to section 1) or changes.
+	3. Stories: other posts with the tag.
+	See docs/hubs.md.
+--}}
+<div class="global-heading qw-heading">
+	<h3>{{#get "posts" filter="tag:quinte-west+tag:[rambler,adventurer,epic,explorer]" limit="1" fields="id" as |c route_pages|}}{{route_pages.total}}{{/get}} {{t "routes in Quinte West"}}</h3>
+</div>
+<p class="qw-note">{{t "Routes that start in the City of Quinte West or ride a good stretch of it: Trenton, Frankford, Batawa, Glen Ross, the Oak Hills and the Lower Trent Trail."}}</p>
+{{#get "posts" filter="tag:quinte-west+tag:[rambler,adventurer,epic,explorer]" limit="all" include="tags,authors" as |posts|}}
+{{> "loop"}}
+{{/get}}
+
+<div class="global-heading qw-heading">
+	<h3>{{t "More Quinte West routes in the club"}}</h3>
+</div>
+<p class="qw-note">{{t "These are in the BOQ.BIKE club on Ride with GPS and don't have a write-up here yet. Each opens in the app."}}</p>
+<ul class="qw-club">
+	<li><a href="{{@custom.app_url}}/r/35593340?ref=bayofquinte.bike&utm_source=bayofquinte.bike&utm_medium=quinte_west_tag&utm_content=p2a-trainer">P2A Trainer</a> <span>50 km, 442 m up, 36 km in Quinte West</span></li>
+	<li><a href="{{@custom.app_url}}/r/37658589?ref=bayofquinte.bike&utm_source=bayofquinte.bike&utm_medium=quinte_west_tag&utm_content=sunset-around-oak-lake">Sunset around Oak Lake</a> <span>59 km, 479 m up, 32 km in Quinte West</span></li>
+	<li><a href="{{@custom.app_url}}/r/39398475?ref=bayofquinte.bike&utm_source=bayofquinte.bike&utm_medium=quinte_west_tag&utm_content=bayside-quarry-loop">Bayside Quarry Loop</a> <span>31 km, 131 m up, 15 km in Quinte West</span></li>
+	<li><a href="{{@custom.app_url}}/r/45886188?ref=bayofquinte.bike&utm_source=bayofquinte.bike&utm_medium=quinte_west_tag&utm_content=fogorig-full-pint">Fogorig Full Pint</a> <span>61 km, 480 m up, 28 km in Quinte West</span></li>
+	<li><a href="{{@custom.app_url}}/r/50729351?ref=bayofquinte.bike&utm_source=bayofquinte.bike&utm_medium=quinte_west_tag&utm_content=deer-run">Deer Run</a> <span>92 km, 837 m up, 31 km in Quinte West</span></li>
+	<li><a href="{{@custom.app_url}}/r/33869322?ref=bayofquinte.bike&utm_source=bayofquinte.bike&utm_medium=quinte_west_tag&utm_content=deer-country">Deer Country</a> <span>112 km, 905 m up, 24 km in Quinte West</span></li>
+	<li><a href="{{@custom.app_url}}/r/40773936?ref=bayofquinte.bike&utm_source=bayofquinte.bike&utm_medium=quinte_west_tag&utm_content=hella-north-secret-beach">Hella North with Secret Beach</a> <span>383 km, 2,812 m up, 34 km in Quinte West</span></li>
+	<li><a href="{{@custom.app_url}}/r/54861944?ref=bayofquinte.bike&utm_source=bayofquinte.bike&utm_medium=quinte_west_tag&utm_content=hastings-heritage-300">Hastings Heritage 300</a> <span>289 km, 2,348 m up, 35 km in Quinte West</span></li>
+	<li><a href="{{@custom.app_url}}/r/54861745?ref=bayofquinte.bike&utm_source=bayofquinte.bike&utm_medium=quinte_west_tag&utm_content=hastings-heritage-400">Hastings Heritage 400</a> <span>393 km, 3,231 m up, 35 km in Quinte West</span></li>
+	<li><a href="{{@custom.app_url}}/r/33403097?ref=bayofquinte.bike&utm_source=bayofquinte.bike&utm_medium=quinte_west_tag&utm_content=first-197k">First 197.5k</a> <span>198 km, 1,118 m up, 41 km in Quinte West</span></li>
+</ul>
+
+{{#get "posts" filter="tag:quinte-west+tag:-[rambler,adventurer,epic,explorer]" limit="6" include="tags,authors" as |posts|}}
+{{#if posts}}
+<div class="global-heading qw-heading">
+	<h3>{{t "Stories"}}</h3>
+</div>
+{{> "loop"}}
+{{/if}}
+{{/get}}
+
+{{> "join_cta"}}
