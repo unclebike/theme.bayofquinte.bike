@@ -47,3 +47,21 @@ route's slug on route cards).
   (Boonie Boon in the app, phone width).
 - Town tiles use the same town tags as the Regions page (stirling, tweed, read, quinte-west,
   belleville, tyendinaga).
+
+## Quinte West tag page (/tag/quinte-west/)
+
+Quinte West is a separated city, outside Hastings County's tourism remit, so it is its own region
+(added 2026-12-08 for outreach to the city). The page is **plain on purpose**: the normal archive
+header from `tag.hbs`, then `partials/quinte_west_tag.hbs`, built from the site's loop and headings
+only. Adam: don't overdo the look yet, because the full treatment (like Hastings) is what we pitch.
+
+- Route posts = tag `quinte-west` AND a tier tag. A route gets the tag when it starts in the city
+  or rides 10 km or more inside it (checked against the OpenStreetMap city boundary). On
+  2026-12-08 that was Up the Oaks, Steep the Tea, Cow Country, Ridge to Ridge, Lay of the Land,
+  Hella Hastings 350, plus Grazzle Dazzle (tagged earlier; it starts at Goodrich-Loomis and is
+  under 3 km inside).
+- "More Quinte West routes in the club" is a fixed list of Ride with GPS club routes with no post
+  yet, linking to the app's `/r/<id>`. Edit it when one gets a post or the club changes.
+- On /regions/ Quinte West is a fifth region card and is no longer a start-town tile.
+- The Hastings route cards skip the Quinte West town on Ridge to Ridge (it rides through the city
+  but starts north of Belleville), so the Hastings start-town tiles don't change.

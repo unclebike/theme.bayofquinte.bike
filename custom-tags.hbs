@@ -11,7 +11,7 @@
 {{#post}}
 <header class="hub-intro hub-intro-regions">
 	<h1 class="hub-title global-title">{{title}}</h1>
-	<p class="hub-lede">{{#if custom_excerpt}}{{custom_excerpt}}{{else}}{{t "Gravel routes in four counties around the Bay of Quinte, ridden and named by locals. Pick a county, then take the route with you in the app."}}{{/if}}</p>
+	<p class="hub-lede">{{#if custom_excerpt}}{{custom_excerpt}}{{else}}{{t "Gravel routes in four counties and the City of Quinte West, around the Bay of Quinte, ridden and named by locals. Pick a county, then take the route with you in the app."}}{{/if}}</p>
 	<div class="hub-actions">
 		<a class="global-button" href="{{@custom.app_url}}/join/?utm_source=bayofquinte.bike&utm_medium=regions_page&utm_content=intro_join">{{t "Join free for GPX and navigation"}}</a>
 		<a class="hub-actions-link global-underline" href="#route-map">{{t "See every route on the map"}}</a>
@@ -27,7 +27,7 @@
 {{/get}}
 
 <div class="loop-wrap hub-counties">
-	{{#get "tags" filter="slug:[prince-edward-county,lennox-addington-county,northumberland-county]" order="id asc" limit="3" as |regions|}}
+	{{#get "tags" filter="slug:[prince-edward-county,lennox-addington-county,northumberland-county,quinte-west]" order="id asc" limit="4" as |regions|}}
 	{{#foreach regions}}
 	<div class="custom-element top loop-item global-box-shadow{{#if feature_image}} is-image{{/if}}">
 		<div class="custom-element-wrap loop-item-wrap">
@@ -56,6 +56,8 @@
 				<a href="/gravel-lennox-addington/">{{t "Gravel guide"}}</a><a href="/lennox-addington-bike-weekend/">{{t "Weekend plan"}}</a>
 				{{else match slug "northumberland-county"}}
 				<a href="/gravel-northumberland-county/">{{t "Gravel guide"}}</a><a href="/northumberland-bike-weekend/">{{t "Weekend plan"}}</a>
+				{{else match slug "quinte-west"}}
+				<a href="{{url}}">{{t "Routes and club rides"}}</a>
 				{{/match}}
 			</p>
 		</div>
@@ -71,7 +73,7 @@
 </div>
 <div class="special-section hub-towns">
 	<div class="special-section-content">
-		{{#get "tags" filter="slug:[belleville,quinte-west,stirling,tweed,read,tyendinaga]" include="count.posts" order="name asc" limit="20" as |towns|}}
+		{{#get "tags" filter="slug:[belleville,stirling,tweed,read,tyendinaga]" include="count.posts" order="name asc" limit="20" as |towns|}}
 		{{#foreach towns}}
 		<a href="{{url}}" class="custom-element bottom">
 			<div class="custom-element-content bottom">
