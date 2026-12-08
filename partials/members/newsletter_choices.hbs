@@ -1,0 +1,16 @@
+{{!-- Lets new members pick newsletters at sign-up. Lists every public newsletter;
+      ones set to "subscribe on signup" in Ghost start ticked. When a form has these
+      boxes, Ghost subscribes the member only to the ticked ones. --}}
+{{#get "newsletters" limit="10"}}
+{{#if newsletters.[1]}}
+<fieldset class="newsletter-choices">
+	<legend>{{t "What should we send you?"}}</legend>
+	{{#foreach newsletters}}
+	<label class="newsletter-choice">
+		<input data-members-newsletter type="checkbox" value="{{name}}"{{#if subscribe_on_signup}} checked{{/if}}>
+		<span><strong>{{name}}</strong>{{#if description}} <small>{{description}}</small>{{/if}}</span>
+	</label>
+	{{/foreach}}
+</fieldset>
+{{/if}}
+{{/get}}

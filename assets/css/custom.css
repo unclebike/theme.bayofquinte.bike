@@ -2066,3 +2066,10 @@ h1, h2, h3, h4, h5, h6 {
    margin-bottom: 4vh;
    text-align: center;
 }
+
+/* Newsletter choices on the sign-up and subscribe pages */
+.newsletter-choices { border: 0; padding: 0; margin: 1.6rem 0 .8rem; text-align: left; }
+.newsletter-choices legend { font-family: var(--boq-font-heading, inherit); font-size: 1.5rem; margin-bottom: .6rem; }
+.newsletter-choice { display: flex; gap: .8rem; align-items: flex-start; margin: .6rem 0; cursor: pointer; font-size: 1.5rem; line-height: 1.4; }
+.newsletter-choice input { margin-top: .3rem; accent-color: var(--boq-green, #576C5C); width: 1.6rem; height: 1.6rem; flex: none; }
+.newsletter-choice small { display: block; opacity: .75; font-size: 1.3rem; }

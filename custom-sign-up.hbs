@@ -19,6 +19,7 @@
 					{{/if}}
 					<input data-members-email type="email" placeholder="{{t "Your email address"}}" aria-label="{{t "Your email address"}}" required>
 					<span class="input-underline"></span>
+					{{>members/newsletter_choices}}
 					<button class="global-button" type="submit">{{t "Continue"}}</button>
 					<small class="global-question">{{t "Already have an account?"}} <a href="{{@site.url}}/signin/">{{t "Sign in"}}</a></small>
 					<small class="alert-loading">{{t "Processing your application"}}</small>
