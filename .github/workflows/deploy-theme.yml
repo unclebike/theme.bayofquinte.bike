@@ -23,6 +23,8 @@ jobs:
           api-key: ${{ secrets.GHOST_ADMIN_API_KEY }}
           # Keep repo-only folders out of the theme zip (Ghost serves theme files publicly)
           exclude: "docs/* worker/*"
+          # Upload under the live theme's name so a push to main updates bayofquinte.bike
+          theme-name: shoji-theme
           # working-directory: ..
       
       #- name: Upload compiled zip
