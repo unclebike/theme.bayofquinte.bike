@@ -61,7 +61,7 @@
    -------------------------------------------------------------------------- */
 .hub-regions {
    display: grid;
-   grid-template-columns: repeat(2, minmax(0, 1fr));
+   grid-template-columns: repeat(3, minmax(0, 1fr));
    gap: var(--margin-items);
    margin-bottom: 6vh;
 }
@@ -220,17 +220,30 @@
    text-decoration: underline;
 }
 
-/* Hastings County's "Wildly Hastings, Authentic" wordmark sits on its photo,
-   the way the other counties carry their icons in the picture itself. */
-.region-card-image .region-card-mark {
-   position: absolute;
-   inset: 0;
-   width: 56%;
-   height: auto;
-   max-height: 70%;
-   margin: auto;
-   object-fit: contain;
-   filter: drop-shadow(0 2px 8px rgba(0, 0, 0, .35));
+/* Hastings County banner: keeps the original hero styling from custom.css;
+   these rules only add the spacing and link line the hub needs. */
+.hub-hastings {
+   margin-bottom: var(--margin-items);
+}
+
+.hero-sponsor-content .hub-hastings-title {
+   margin: clamp(0.5rem, 1vw, 1rem) 0;
+   font-size: clamp(1.6rem, 4vw, 2.1rem);
+   font-weight: 900;
+   line-height: 1.2;
+   color: var(--color-font-one);
+   text-wrap: balance;
+}
+
+.hub-hastings-links {
+   margin: 16px 0 0;
+   font-size: 15px;
+}
+
+.hub-hastings-links a {
+   color: inherit;
+   text-decoration: underline;
+   text-underline-offset: 3px;
 }
 
 /* Start towns and themes: compact labelled chips instead of big boxes,
@@ -451,6 +464,7 @@
 }
 
 @media (max-width: 1024px) {
+   .hub-regions,
    .event-cards {
       grid-template-columns: repeat(2, minmax(0, 1fr));
    }

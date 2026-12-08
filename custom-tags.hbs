@@ -18,8 +18,48 @@
 {{/if}}
 {{/post}}
 
+{{!-- Hastings County banner: the "Wildly Hastings, Authentic" styling from the
+     original Regions page (classes .hero-sponsor-* in custom.css), now listing
+     Hastings route posts instead of its newest posts of any kind. --}}
+{{#get "tags" filter="slug:hastings-county" limit="1" as |featured|}}
+{{#foreach featured}}
+<section class="hero-sponsor hub-hastings">
+	<div class="hero-sponsor-grid is-cover" style="background-image: url('{{img_url feature_image size="xl"}}');" data-layout="hero">
+		<div class="hero-sponsor-overlay"></div>
+		<div class="hero-sponsor-content">
+			<img src="{{#if @custom.sponsor_logo}}{{@custom.sponsor_logo}}{{else}}{{asset "image/HC-wordmark.svg"}}{{/if}}" alt="{{name}}" class="hero-sponsor-logo" width="300" height="150">
+			<h2 class="hub-hastings-title">{{#if description}}{{description}}{{else}}{{name}}{{/if}}</h2>
+			{{#get "posts" filter="tag:{{slug}}+tag:[rambler,adventurer,epic,explorer]" limit="1" as |count_posts pages|}}
+			<div class="hero-sponsor-meta">
+				<a href="{{../url}}" class="hero-sponsor-cta">{{t "Discover our"}} <strong>{{pages.total}}</strong> {{t "routes"}}</a>
+			</div>
+			{{/get}}
+			<p class="hub-hastings-links">
+				<a href="/gravel-hastings-county/">{{t "Gravel guide"}}</a><span aria-hidden="true"> · </span><a href="/hastings-county-bike-weekend/">{{t "Weekend plan"}}</a><span aria-hidden="true"> · </span><a href="https://hastings.bike/?utm_source=bayofquinte.bike&utm_medium=referral&utm_campaign=partnership" rel="noopener">hastings.bike</a>
+			</p>
+		</div>
+		<div class="hero-sponsor-posts-container">
+		{{#get "posts" filter="tag:{{slug}}+tag:[rambler,adventurer,epic,explorer]" order="featured desc, published_at desc" limit="3" as |hastings_routes|}}
+		{{#foreach hastings_routes}}
+			<div class="hero-sponsor-post grid-item">
+				<div class="hero-sponsor-post-icon">
+					{{#if feature_image}}<img src="{{img_url feature_image size="xs"}}" alt="" class="hero-sponsor-post-image" width="100" height="100" loading="lazy" decoding="async">{{/if}}
+				</div>
+				<div class="hero-sponsor-post-content">
+					<h3><a href="{{url}}">{{title}}</a></h3>
+					{{#if custom_excerpt}}<p>{{custom_excerpt}}</p>{{else}}<p>{{excerpt words="15"}}…</p>{{/if}}
+				</div>
+			</div>
+		{{/foreach}}
+		{{/get}}
+		</div>
+	</div>
+</section>
+{{/foreach}}
+{{/get}}
+
 <section class="hub-regions" aria-label="{{t "Counties"}}">
-	{{#get "tags" filter="slug:[prince-edward-county,hastings-county,lennox-addington-county,northumberland-county]" order="name asc" limit="4" as |regions|}}
+	{{#get "tags" filter="slug:[prince-edward-county,lennox-addington-county,northumberland-county]" order="name asc" limit="3" as |regions|}}
 	{{#foreach regions}}
 	<article class="region-card">
 		<a class="region-card-image" href="{{url}}" tabindex="-1" aria-hidden="true">
@@ -36,9 +76,6 @@
 					loading="lazy" decoding="async" alt="">
 			</picture>
 			{{/if}}
-			{{#match slug "hastings-county"}}
-			<img class="region-card-mark" src="{{#if @custom.sponsor_logo}}{{@custom.sponsor_logo}}{{else}}{{asset "image/HC-wordmark.svg"}}{{/if}}" alt="" width="300" height="150">
-			{{/match}}
 		</a>
 		<div class="region-card-body">
 			{{#get "posts" filter="tag:{{slug}}+tag:[rambler,adventurer,epic,explorer]" order="featured desc, published_at desc" limit="4" as |routes pages|}}

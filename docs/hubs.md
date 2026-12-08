@@ -5,11 +5,11 @@ Both templates load `assets/css/hubs.css` (and nothing else extra), and follow t
 ## Regions (`custom-tags.hbs`, Ghost page template "Tags")
 
 - Heading and lede come from the page's title and excerpt. With no excerpt the theme shows a default lede. Page content, if any, shows under it.
-- One card per county tag: `prince-edward-county`, `hastings-county`, `lennox-addington-county`, `northumberland-county`, ordered by name.
+- Hastings County keeps its own banner at the top: the original purple "Wildly Hastings, Authentic" styling (`.hero-sponsor-*` in custom.css, wordmark from the `sponsor_logo` setting or `assets/image/HC-wordmark.svg`), now with its real route count and its three newest route posts.
+- Then one card for each other county tag: `prince-edward-county`, `lennox-addington-county`, `northumberland-county`, ordered by name.
 - **Route count = route posts**, i.e. posts with the county tag AND a tier tag (`rambler`, `adventurer`, `epic`, `explorer`). The tag's own post count includes event posts and stories, so it overstated routes (Hastings showed "16+" for 12 routes). A route post without a tier tag won't be counted: tag it.
 - The card lists up to four route posts (featured first, then newest) by name.
 - Guide, weekend-plan and tours links are matched by county slug in the template. If a page slug changes, update it there.
-- Hastings County's card carries the partner line and hastings.bike link that the old purple hero carried.
 - **Start towns** and **Ride for** are fixed lists of tag slugs. The old template showed "every other tag", which put Welcome, Events, Recap and Slake Snake under "Villages, Towns, Cities" and repeated the counties. Add a new town's slug to the list when it gets routes.
 
 ## Events (`custom-events.hbs`, Ghost page template "Events")
