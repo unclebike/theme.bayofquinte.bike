@@ -210,6 +210,14 @@
    color: #fff;
 }
 
+.hc-banner-band.is-tag {
+   grid-template-columns: 1fr;
+}
+
+.hc-tag-section {
+   margin-top: 5vh;
+}
+
 @media (max-width: 1024px) {
    .hc-banner-band {
       grid-template-columns: 1fr;

@@ -1,7 +1,23 @@
 {{!< default}}
 {{#tag}}
-	{{#match slug "~" "hastings-county"}}
-		{{> "featured_region"}}
+	{{#match slug "hastings-county"}}
+		{{#contentFor "custom_head"}}<link rel="stylesheet" type="text/css" href="{{asset "css/hubs.css"}}">{{/contentFor}}
+		{{> "hastings_banner" on_tag=true}}
+		{{!-- Routes first, then stories and events, so a visitor finds a ride before the news. --}}
+		{{#get "posts" filter="tag:hastings-county+tag:[rambler,adventurer,epic,explorer]" order="featured desc, published_at desc" limit="100" include="authors,tags" as |posts pages|}}
+		<section class="hub-section hc-tag-section" aria-labelledby="hc-routes">
+			<h2 id="hc-routes" class="hub-section-title">{{pages.total}} {{t "routes in Hastings County"}}</h2>
+			{{> "loop"}}
+		</section>
+		{{/get}}
+		{{#get "posts" filter="tag:hastings-county+tag:-[rambler,adventurer,epic,explorer]" limit="100" include="authors,tags" as |posts|}}
+		{{#if posts}}
+		<section class="hub-section hc-tag-section" aria-labelledby="hc-stories">
+			<h2 id="hc-stories" class="hub-section-title">{{t "Stories and events"}}</h2>
+			{{> "loop"}}
+		</section>
+		{{/if}}
+		{{/get}}
 	{{else}}
 		<div class="archive-section">
 			<div class="archive-wrap archive-alternate{{#if feature_image}} is-cover{{/if}}">
@@ -32,5 +48,7 @@
 
 {{/tag}}
 
+{{#match tag.slug "hastings-county"}}{{else}}
 {{> "loop"}}
 {{pagination}}
+{{/match}}
