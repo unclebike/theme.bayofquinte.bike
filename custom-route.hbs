@@ -52,17 +52,17 @@
 		{{content}}
 		<div class="route-sections" data-route-sections></div>
 		<aside class="join-cta route-ride-it">
-			<h2 class="join-cta-title">{{t "Ride {title} with the club" title=title}}</h2>
+			{{!-- One offer, said plainly (front-door plan, "The offer"). route-page.js
+			     adds this route's tightest run of turns to the sentence and fills the
+			     next group ride from the app; without them the box still reads whole. --}}
+			<h2 class="join-cta-title">{{t "Want this one to talk you through every turn?"}}</h2>
 			{{#if @member.paid}}
 			<p class="join-cta-text">{{t "Thanks for backing the routes. You keep them free."}}</p>
 			{{/if}}
-			<p class="join-cta-text">{{t "Membership is free. In the BOQ.BIKE app you get:"}}</p>
-			<ul class="join-cta-list">
-				<li>{{t "The GPX, and turn-by-turn on your phone, Garmin, Wahoo or Karoo"}}</li>
-				<li>{{t "A badge once you've ridden it"}}</li>
-				<li>{{t "Group rides on this route and nearby"}}</li>
-			</ul>
-			<a class="global-button" href="https://app.boq.bike/routes/?ref=bayofquinte.bike" data-route-app-link="footer">{{t "Ride this with the club"}}</a>
+			<p class="join-cta-text">{{t "The file for this route lives in the free BOQ.BIKE club on Ride with GPS. Join, and turn-by-turn and offline maps work on it"}}<span data-route-turns></span>.</p>
+			<p class="join-cta-text route-catch">{{t "You'll need a Ride with GPS login. That's the whole catch."}}</p>
+			<a class="global-button rp-cta" href="{{@custom.app_url}}/join/?utm_source=bayofquinte.bike&utm_medium=route_page&utm_content={{slug}}-join">{{t "Join the club, free"}}</a>
+			<div class="route-next-ride" data-route-next-ride hidden></div>
 			<details class="route-fine-print">
 				<summary>{{t "Ride at your own risk. Check conditions before you go, obey the law, and respect private land."}} <span>{{t "Fine print"}}</span></summary>
 				<p>By participating in any offline arranged ride or activity, you, your heirs, executors, administrators and representatives do hereby agree and will absolve and hold harmless BayOfQuinte.Bike organizers, it's corporate sponsors, cooperating organizations, and any other parties connected with this web site in any way together with their respective successors from and against any blame and liability for any and all losses, damages, rights, claims, and actions of any kind including, without limitation, personal injuries, death, and property damage, or any other damage of any kind whatsoever either directly or indirectly related to or arising from your participation in any such offline BayOfQuinte.Bike organizers arranged ride or activity.</p>

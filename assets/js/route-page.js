@@ -13,6 +13,10 @@
  * If the app has no public file for the route (members-only), the old worker
  * stats card is shown instead.
  *
+ * The join box (the club offer) gets this route's tightest run of turns from
+ * the same file, and "Next group ride on this route" from
+ *   https://app.boq.bike/api/routes/<rwgps id>/next-ride   (CORS *, counts only)
+ *
  * Notes: docs/route-pages.md
  */
 (function () {
@@ -209,7 +213,7 @@
             '<a class="global-button rc-primary" href="' + appUrl(id, 'button') + '">Ride this with the club</a>' +
             '<a class="rc-lock" href="' + appUrl(id, 'rwgps') + '"><span aria-hidden="true">🔒</span> Ride with GPS</a>' +
             '<a class="rc-lock" href="' + appUrl(id, 'gpx') + '"><span aria-hidden="true">🔒</span> GPX</a>' +
-            '<p class="rc-note">Join the club free for the GPX and turn-by-turn on your phone or Karoo.</p>' +
+            '<p class="rc-note">Free club, one Ride with GPS login: the file and turn-by-turn are yours.</p>' +
           '</div>' +
         '</div>' +
       '</div>';
@@ -280,6 +284,80 @@
     target.innerHTML = html;
   }
 
+  // ── the offer: this route's tightest run of turns ─────────────────────
+  // The run of turns most packed into 2 km (leaving out the first and last km,
+  // where every route turns out of a car park). Three or more, or nothing.
+  var NUM_WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+  function turnRun(r) {
+    var end = r.distance_m || 0;
+    var turns = (r.course_points || []).filter(function (c) {
+      return /left|right/i.test((c.t || '') + ' ' + (c.n || '')) && c.d > 1000 && c.d < end - 1000;
+    });
+    var best = null;
+    for (var i = 0, j = 0; i < turns.length; i++) {
+      while (turns[i].d - turns[j].d > 2000) j++;
+      var n = i - j + 1;
+      if (!best || n > best.n) best = { n: n, from: turns[j].d, to: turns[i].d };
+    }
+    return best && best.n >= 3 ? best : null;
+  }
+  function renderTurns(r) {
+    var el = root.querySelector('[data-route-turns]');
+    var run = turnRun(r);
+    if (!el || !run) return;
+    el.textContent = ', so the ' + (NUM_WORDS[run.n] || run.n) + ' turns packed between kilometres ' + km(run.from) + ' and ' + km(run.to) + " don't send you the long way round";
+  }
+
+  // ── next group ride on this route (app: /api/routes/<id>/next-ride) ────
+  function rideDay(ride) {
+    var p = String(ride.start_date).split('-');
+    return new Date(+p[0], +p[1] - 1, +p[2]);
+  }
+  function rideDate(ride) {
+    var d = rideDay(ride);
+    var day = isNaN(d) ? ride.start_date : d.toLocaleDateString('en-CA', { weekday: 'long', day: 'numeric', month: 'long' });
+    return day;
+  }
+  // A small calendar leaf with the ride's own day, in place of an emoji with someone else's date on it
+  function rideLeaf(ride) {
+    var d = rideDay(ride);
+    if (isNaN(d)) return '<span class="rp-ico" aria-hidden="true">🚲</span>';
+    return '<span class="rp-ico rp-leaf" aria-hidden="true"><small>' + d.toLocaleDateString('en-CA', { month: 'short' }).replace('.', '') + '</small>' + d.getDate() + '</span>';
+  }
+  function renderNextRide(id) {
+    var el = root.querySelector('[data-route-next-ride]');
+    if (!el) return;
+    fetch(APP + '/api/routes/' + id + '/next-ride').then(function (res) {
+      if (!res.ok) throw new Error('no next-ride');
+      return res.json();
+    }).then(function (data) {
+      var ride = data && data.ride;
+      var link = function (path, slotName) {
+        return APP + path + '?ref=bayofquinte.bike&utm_source=bayofquinte.bike&utm_medium=route_page&utm_content=' + encodeURIComponent(POST_SLUG + '-' + slotName);
+      };
+      var label = '<p class="rp-ride-label">Next group ride on this route</p>';
+      if (ride) {
+        var going = ride.going || 0;
+        var when = [ride.start_time, ride.location].filter(Boolean).map(esc).join(' · ');
+        el.innerHTML = label +
+          '<section class="rp-panel rp-ride">' +
+            '<div class="rp-ride-when">' + rideLeaf(ride) + '<p><b>' + esc(rideDate(ride)) + '</b>' + (when ? '<span>' + when + '</span>' : '') + '</p></div>' +
+            '<div class="rp-ride-foot">' +
+              '<a class="rp-more" href="' + link(ride.path, 'ride') + '">' + (going ? 'Add your name' : 'Be the first to sign up') + '</a>' +
+              (going ? '<span class="rp-count">' + going + ' going</span>' : '') +
+            '</div>' +
+          '</section>';
+      } else {
+        el.innerHTML = label +
+          '<section class="rp-panel rp-ride is-empty">' +
+            '<p class="rp-caption">Nothing on the calendar for this one yet. Adam and Laura lead club rides through 2027, and they go up in the app as soon as they\'re set.</p>' +
+            '<a class="rp-more" href="' + link('/events/', 'rides') + '">See the ride calendar</a>' +
+          '</section>';
+      }
+      el.hidden = false;
+    }).catch(function () { /* app not answering: leave the slot out, never claim there's no ride */ });
+  }
+
   function wireLinks(id) {
     document.querySelectorAll('[data-route-app-link]').forEach(function (a) {
       a.href = appUrl(id, a.getAttribute('data-route-app-link'));
@@ -307,6 +385,7 @@
   (direct ? Promise.resolve(direct) : idFromTitle()).then(function (id) {
     if (!id) { slot.classList.add('is-empty'); return; }
     wireLinks(id);
+    renderNextRide(id);
     return fetch(APP + '/route-tracks/' + id + '.json').then(function (res) {
       var type = res.headers.get('Content-Type') || '';
       if (!res.ok || type.indexOf('json') === -1) throw new Error('no public route file');
@@ -314,6 +393,7 @@
     }).then(function (r) {
       renderCard(id, r);
       renderSections(id, r);
+      renderTurns(r);
     }).catch(function () { return workerCard(id); });
   });
 })();
