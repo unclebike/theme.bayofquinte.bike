@@ -1,14 +1,20 @@
 {{!< default}}
 {{!--
-	Route template: the findable front door for one route.
-	Shows each fact once (the post's route-facts block), a static map that opens
-	the route in the BOQ.BIKE app, the story, and more routes nearby.
-	Notes and the post body it expects: docs/route-pages.md
+	Route template: the findable front door for one route, built to lead into
+	the route's page in the BOQ.BIKE app. assets/js/route-page.js fills the
+	card (map, numbers, donuts, peppers) and the elevation / stops / turns
+	sections from the app's public route file. Notes: docs/route-pages.md
 --}}
 
 {{#contentFor "custom_head"}}
 <link rel="stylesheet" type="text/css" href="{{asset "css/route.css"}}">
-<link rel="preconnect" href="https://app.boq.bike">
+<link rel="preconnect" href="https://api.mapbox.com">
+<link rel="preconnect" href="https://tiles.mapbox.com">
+<link href="https://api.mapbox.com/mapbox-gl-js/v3.0.1/mapbox-gl.css" rel="stylesheet">
+{{/contentFor}}
+
+{{#contentFor "custom_scripts"}}
+<script src="{{asset "js/route-page.js"}}" defer></script>
 {{/contentFor}}
 
 {{#post}}
@@ -29,66 +35,37 @@
 				<div class="post-tags global-tags">{{tags separator=""}}</div>
 				{{/if}}
 				<h1 class="post-title global-title">{{title}}</h1>
-				{{#if @custom.show_author}}
-				<div class="global-meta">{{t "Scouted by"}} {{authors}}</div>
+				<div class="global-meta">{{#if @custom.show_author}}{{t "Scouted by"}} {{authors}}{{/if}}</div>
+				{{#if custom_excerpt}}
+				<p class="post-excerpt">
+					{{custom_excerpt}}
+				</p>
 				{{/if}}
 			</div>
 		</div>
 	</div>
 	<div class="post-content{{^if access}} global-no-access{{/if}}">
 		{{#if access}}
-		<section class="route-handoff" data-route-handoff>
-			<a class="route-handoff-map" href="https://app.boq.bike/routes/?ref=bayofquinte.bike" data-route-app-link="map">
-				<img alt="Map of {{title}}" width="480" height="360" decoding="async" data-route-map>
-				<span class="route-handoff-map-label">{{t "Open the map"}}</span>
-			</a>
-			<div class="route-handoff-side">
-				<div class="route-handoff-facts" data-route-facts-slot></div>
-				<div class="route-handoff-actions">
-					<a class="global-button route-handoff-app" href="https://app.boq.bike/routes/?ref=bayofquinte.bike" data-route-app-link="button">{{t "Ride it in the BOQ.BIKE app"}}</a>
-					<p class="route-handoff-note">{{t "Free. Map, elevation, cue sheet, GPX and turn-by-turn on your phone or head unit."}}</p>
-				</div>
-			</div>
-		</section>
+		<div class="route-stats-placeholder">
+			<a class="global-button" href="https://app.boq.bike/routes/?ref=bayofquinte.bike" data-route-app-link="button">{{t "Ride this with the club"}}</a>
+		</div>
 		{{content}}
-		<aside class="route-ride-it">
-			<p><strong>{{t "Ready to ride it?"}}</strong> <a href="https://app.boq.bike/routes/?ref=bayofquinte.bike" data-route-app-link="footer">{{t "Open {title} in the app" title=title}}</a>{{t ", or "}}<a href="https://ridewithgps.com/organizations/6600" data-route-rwgps-link>{{t "on Ride with GPS"}}</a>.</p>
+		<div class="route-sections" data-route-sections></div>
+		<aside class="join-cta route-ride-it">
+			<h2 class="join-cta-title">{{t "Ride {title} with the club" title=title}}</h2>
+			<p class="join-cta-text">{{t "Membership is free. In the BOQ.BIKE app you get:"}}</p>
+			<ul class="join-cta-list">
+				<li>{{t "The GPX, and turn-by-turn on your phone, Garmin, Wahoo or Karoo"}}</li>
+				<li>{{t "A badge once you've ridden it"}}</li>
+				<li>{{t "Group rides on this route and nearby"}}</li>
+			</ul>
+			<a class="global-button" href="https://app.boq.bike/routes/?ref=bayofquinte.bike" data-route-app-link="footer">{{t "Ride this with the club"}}</a>
 			<details class="route-fine-print">
 				<summary>{{t "Ride at your own risk. Check conditions before you go, obey the law, and respect private land."}} <span>{{t "Fine print"}}</span></summary>
 				<p>By participating in any offline arranged ride or activity, you, your heirs, executors, administrators and representatives do hereby agree and will absolve and hold harmless BayOfQuinte.Bike organizers, it's corporate sponsors, cooperating organizations, and any other parties connected with this web site in any way together with their respective successors from and against any blame and liability for any and all losses, damages, rights, claims, and actions of any kind including, without limitation, personal injuries, death, and property damage, or any other damage of any kind whatsoever either directly or indirectly related to or arising from your participation in any such offline BayOfQuinte.Bike organizers arranged ride or activity.</p>
 				<p>User assumes all risk and liability for any action in relations to usage of information and routes on bayofquinte.bike, including if actions result in injury, death, loss or damage of personal property or other complications. BayOfQuinte.Bike, its partners, associates, and contributors accept no liability. Route information and advice is provided as a planning resource only, and is not guaranteed to be accurate or complete, and in no way should replace your own due diligence, research, and safety precautions. All users are advised to check current conditions before embarking on any route, including weather, surface conditions and closures. Riders should obey all laws including public and private land usage restrictions and guidelines and carry adequate safety and navigational equipment.</p>
 			</details>
 		</aside>
-		<script>
-		(function () {
-			var root = document.currentScript.closest('.post-content');
-			var card = root.querySelector('[data-route-handoff]');
-			var id = null;
-			var rwgps = root.querySelector('.route-facts a[href*="ridewithgps.com/routes/"]') ||
-				root.querySelector('a[href*="ridewithgps.com/routes/"]');
-			if (rwgps) { var m = rwgps.href.match(/routes\/(\d+)/); if (m) id = m[1]; }
-			if (!id) {
-				var frame = root.querySelector('iframe[src*="ridewithgps.com/embeds"]');
-				if (frame) { var f = frame.src.match(/[?&]id=(\d+)/); if (f) id = f[1]; }
-			}
-			var facts = root.querySelector('.route-facts');
-			if (facts) {
-				var rw = facts.querySelector('a[href*="ridewithgps.com/routes/"]');
-				if (rw && rw.closest('p')) rw.closest('p').remove();
-				card.querySelector('[data-route-facts-slot]').appendChild(facts);
-			}
-			if (!id) {
-				if (!facts) { card.remove(); return; }
-				card.classList.add('no-map'); card.querySelector('.route-handoff-map').remove(); return;
-			}
-			// One short link per placement, so the app can tell which one people use
-			root.querySelectorAll('[data-route-app-link]').forEach(function (a) {
-				a.href = 'https://app.boq.bike/r/' + id + '?ref=bayofquinte.bike&utm_source=bayofquinte.bike&utm_medium=route_page&utm_content=' + a.getAttribute('data-route-app-link');
-			});
-			root.querySelectorAll('[data-route-rwgps-link]').forEach(function (a) { a.href = 'https://ridewithgps.com/routes/' + id + '?ref=bayofquinte.bike'; });
-			card.querySelector('[data-route-map]').src = 'https://app.boq.bike/api/routes/' + id + '/map-image?pois=0';
-		})();
-		</script>
 		{{>post_share}}
 		{{else}}
 		{{#if html}}
