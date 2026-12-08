@@ -14,8 +14,8 @@
 	<h1 class="hub-title global-title">{{title}}</h1>
 	{{#if custom_excerpt}}<p class="hub-lede">{{custom_excerpt}}</p>{{/if}}
 	<div class="hub-actions">
-		<a class="global-button" href="{{@custom.app_url}}/events/">{{t "See the calendar in the app"}}</a>
-		<a class="hub-actions-link global-underline" href="{{@custom.app_url}}/join/">{{t "Join free to hear first"}}</a>
+		<a class="global-button" href="{{@custom.app_url}}/events/?utm_source=bayofquinte.bike&utm_medium=events_page&utm_content=hero_calendar">{{t "See the calendar in the app"}}</a>
+		<a class="hub-actions-link global-underline" href="{{@custom.app_url}}/join/?utm_source=bayofquinte.bike&utm_medium=events_page&utm_content=hero_join">{{t "Join free to hear first"}}</a>
 	</div>
 </header>
 {{/post}}
@@ -45,7 +45,7 @@
 	{{else}}
 	<div class="hub-empty">
 		<p>{{t "Nothing is on the calendar yet. The 2027 season is being planned now."}}</p>
-		<p><a href="{{@custom.app_url}}/join/">{{t "Join the club free"}}</a> {{t "and you'll hear about the next ride or race first."}}</p>
+		<p><a href="{{@custom.app_url}}/join/?utm_source=bayofquinte.bike&utm_medium=events_page&utm_content=upcoming_empty">{{t "Join the club free"}}</a> {{t "and you'll hear about the next ride or race first."}}</p>
 	</div>
 	{{/if}}
 	{{/get}}

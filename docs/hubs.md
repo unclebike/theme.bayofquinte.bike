@@ -19,3 +19,7 @@ Both templates load `assets/css/hubs.css` (and nothing else extra), and follow t
 - **Upcoming** = posts with the internal tag `#upcoming` (slug `hash-upcoming`), soonest first. Remove the tag once the event has run. With none, an honest empty state shows (no dates invented).
 - The page's own content (signature events, how events work) shows after Upcoming.
 - **Past events and recaps** = posts tagged with the events tag (theme setting `tag_for_special_section_3`, default `events`) without `#upcoming`, newest first, up to 20, as a dated list. Dates are publish dates and the page says so. Curate what appears by tagging: a post that isn't an event or recap shouldn't carry the events tag.
+
+## Link tagging
+
+Links from the Events page into the app carry `utm_source=bayofquinte.bike&utm_medium=events_page&utm_content=<slot>` (`hero_calendar`, `hero_join`, `upcoming_empty`), so the app can credit which spot sent a join or RSVP. The shared join box (`partials/join_cta.hbs`) is untagged.
