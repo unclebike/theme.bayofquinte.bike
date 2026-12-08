@@ -427,75 +427,93 @@
    font-style: italic;
 }
 
-/* Next group ride: the same sage panel as the previews above, inside the box */
+/* Next group ride: the same sage panel as the previews above, inside the box,
+   under a small label (the mock's layout) */
 .route-page .route-next-ride {
    margin-top: 24px;
+   padding-top: 20px;
+   border-top: 2px dashed rgba(43, 51, 45, .2);
+}
+
+.route-page .rp-ride-label {
+   margin: 0 0 10px;
+   font-family: var(--font-family-primary);
+   font-size: 12px;
+   letter-spacing: .06em;
+   text-transform: uppercase;
+   opacity: .75;
 }
 
 .route-page .rp-ride {
    margin: 0;
+   padding: 16px 18px;
+   border-color: transparent;
 }
 
-.route-page .rp-panel h3 {
-   margin: 0;
-   font-size: 18px;
-   color: #fff;
+.route-page .rp-ride-when {
+   display: flex;
+   align-items: center;
+   gap: 14px;
 }
 
-.route-page .rp-ride .rp-list li {
-   border-bottom: 0;
-   padding: 4px 0 0;
-}
-
-.route-page .rp-ride .rp-head h3 {
-   min-width: 0;
-}
-
-.route-page .rp-ride .rp-count {
-   flex: none;
-}
-
-.route-page .rp-ride li > span:last-child {
+.route-page .rp-ride-when p {
    display: flex;
    flex-direction: column;
+   gap: 2px;
+   min-width: 0;
+   margin: 0;
+   color: #fff;
+   font-size: 15px;
+   line-height: 1.35;
 }
 
-.route-page .rp-ride li small {
-   margin: 2px 0 0;
-   font-size: 13.5px;
-   white-space: normal;
+.route-page .rp-ride-when b {
+   font-size: 18px;
 }
 
-.route-page .rp-ride b {
-   font-size: 17px;
+.route-page .rp-ride-when span {
+   opacity: .9;
 }
 
 .route-page .rp-leaf {
-   width: 44px;
-   height: 44px;
+   width: 48px;
+   height: 48px;
    flex-direction: column;
-   gap: 0;
    font-family: var(--font-family-primary);
-   font-size: 18px;
+   font-size: 20px;
    line-height: 1;
 }
 
 .route-page .rp-leaf small {
-   margin: 0 0 2px;
+   margin: 0 0 3px;
    font-size: 10px;
-   letter-spacing: .06em;
+   letter-spacing: .08em;
    text-transform: uppercase;
-   opacity: 1;
+}
+
+.route-page .rp-ride-foot {
+   display: flex;
+   flex-wrap: wrap;
+   align-items: center;
+   justify-content: space-between;
+   gap: 10px 16px;
+   margin-top: 14px;
+}
+
+.route-page .rp-ride-foot .rp-more {
+   margin: 0;
+}
+
+.route-page .rp-ride .rp-caption {
+   margin: 0 0 4px;
 }
 
 /* No ride yet: quieter, so it doesn't compete with the Join button */
 .route-page .rp-ride.is-empty {
-   border-color: transparent;
    background-color: rgba(132, 147, 123, .28);
    color: inherit;
 }
 
-.route-page .rp-ride.is-empty h3,
 .route-page .rp-ride.is-empty .rp-caption,
 .route-page .rp-ride.is-empty .rp-more {
    color: inherit;

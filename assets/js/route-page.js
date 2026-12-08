@@ -316,7 +316,7 @@
   function rideDate(ride) {
     var d = rideDay(ride);
     var day = isNaN(d) ? ride.start_date : d.toLocaleDateString('en-CA', { weekday: 'long', day: 'numeric', month: 'long' });
-    return day + (ride.start_time ? ', ' + ride.start_time : '');
+    return day;
   }
   // A small calendar leaf with the ride's own day, in place of an emoji with someone else's date on it
   function rideLeaf(ride) {
@@ -335,18 +335,21 @@
       var link = function (path, slotName) {
         return APP + path + '?ref=bayofquinte.bike&utm_source=bayofquinte.bike&utm_medium=route_page&utm_content=' + encodeURIComponent(POST_SLUG + '-' + slotName);
       };
+      var label = '<p class="rp-ride-label">Next group ride on this route</p>';
       if (ride) {
         var going = ride.going || 0;
-        el.innerHTML =
+        var when = [ride.start_time, ride.location].filter(Boolean).map(esc).join(' · ');
+        el.innerHTML = label +
           '<section class="rp-panel rp-ride">' +
-            '<div class="rp-head"><h3>Next group ride on this route</h3>' + (going ? '<span class="rp-count">' + going + ' going</span>' : '') + '</div>' +
-            '<ul class="rp-list"><li>' + rideLeaf(ride) + '<span><b>' + esc(rideDate(ride)) + '</b>' + (ride.location ? '<small>' + esc(ride.location) + '</small>' : '') + '</span></li></ul>' +
-            '<a class="rp-more" href="' + link(ride.path, 'ride') + '">' + (going ? 'Add your name in the app' : 'Be the first to add your name') + '</a>' +
+            '<div class="rp-ride-when">' + rideLeaf(ride) + '<p><b>' + esc(rideDate(ride)) + '</b>' + (when ? '<span>' + when + '</span>' : '') + '</p></div>' +
+            '<div class="rp-ride-foot">' +
+              '<a class="rp-more" href="' + link(ride.path, 'ride') + '">' + (going ? 'Add your name' : 'Be the first to sign up') + '</a>' +
+              (going ? '<span class="rp-count">' + going + ' going</span>' : '') +
+            '</div>' +
           '</section>';
       } else {
-        el.innerHTML =
+        el.innerHTML = label +
           '<section class="rp-panel rp-ride is-empty">' +
-            '<div class="rp-head"><h3>Next group ride on this route</h3></div>' +
             '<p class="rp-caption">Nothing on the calendar for this one yet. Adam and Laura lead club rides through 2027, and they go up in the app as soon as they\'re set.</p>' +
             '<a class="rp-more" href="' + link('/events/', 'rides') + '">See the ride calendar</a>' +
           '</section>';
