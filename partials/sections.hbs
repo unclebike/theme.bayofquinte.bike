@@ -1,13 +1,16 @@
+{{!-- More posts from the newest post's primary tag. The block only renders when there are other posts in that tag, so the homepage never shows a heading with nothing under it. --}}
 {{#foreach posts limit="1"}}
 {{#if primary_tag}}
+{{#get "posts" limit="5" filter="tag:{{primary_tag.slug}}+id:-{{id}}" include="authors,tags" as |section_posts|}}
+{{#if section_posts}}
 <div class="special-section">
 	<div class="global-heading">
-		<h3>{{primary_tag.name}}</h3>
-		<a href="{{primary_tag.url}}">{{t "See all {primary-tag}" primary-tag=primary_tag.name}}{{>icons/site/arrow_right}}</a>
+		<h3>{{../primary_tag.name}}</h3>
+		<a href="{{../primary_tag.url}}">{{t "See all {primary-tag}" primary-tag=../primary_tag.name}}{{>icons/site/arrow_right}}</a>
 	</div>
-	{{#get "posts" limit="5" filter="tag:{{primary_tag.slug}}+id:-{{id}}" include="authors,tags"}}
-	{{>sections_content}}
-	{{/get}}
+	{{>sections_content posts=section_posts}}
 </div>
+{{/if}}
+{{/get}}
 {{/if}}
 {{/foreach}}

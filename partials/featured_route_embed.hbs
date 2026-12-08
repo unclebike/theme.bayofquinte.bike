@@ -1,9 +1,22 @@
 {{!-- Homepage route map, loaded on click. The interactive map (Mapbox in an iframe) only downloads when a visitor asks for it, which keeps the homepage fast. --}}
 <section id="route-map" class="route-map-section">
 	<div class="route-map-facade" data-map-src="https://boq.bike/api/routes/explore/map?org=boq&site=https://bayofquinte.bike&icons=https://boq.bike&style=mapbox://styles/tilley/cl0sia1dj000u14nmil6oqaox">
-		<h2 class="route-map-title">{{t "Explore the route map"}}</h2>
-		<p class="route-map-text">{{t "Every BOQ.BIKE route across Prince Edward County, Hastings, Lennox and Addington and Northumberland on one interactive map."}}</p>
-		<button type="button" class="global-button route-map-load">{{t "Load the interactive map"}}</button>
+		{{!-- A still picture of the real map, so visitors see every route before they load anything. Refresh the image when routes change much (see docs/route-map-preview.md). --}}
+		<button type="button" class="route-map-preview route-map-load" aria-label="{{t "Load the interactive map"}}">
+			<img src="{{asset "images/route-map-preview-1600.webp"}}"
+				srcset="{{asset "images/route-map-preview-800.webp"}} 800w, {{asset "images/route-map-preview-1600.webp"}} 1600w"
+				sizes="(max-width: 1200px) 100vw, 1200px"
+				width="1600" height="889" loading="lazy" decoding="async"
+				alt="{{t "Map of BOQ.BIKE routes around Belleville, Prince Edward County and the neighbouring counties"}}">
+		</button>
+		<div class="route-map-caption">
+			<div>
+				<h2 class="route-map-title">{{t "Explore the route map"}}</h2>
+				<p class="route-map-text">{{t "Every BOQ.BIKE route across Prince Edward County, Hastings, Lennox and Addington and Northumberland on one interactive map."}}</p>
+			</div>
+			<button type="button" class="global-button route-map-load">{{t "Load the interactive map"}}</button>
+		</div>
+		<p class="route-map-credit">© <a href="https://www.mapbox.com/about/maps/">Mapbox</a> © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></p>
 		<noscript><p class="route-map-text"><a href="https://boq.bike/api/routes/explore/map?org=boq&site=https://bayofquinte.bike&icons=https://boq.bike&style=mapbox://styles/tilley/cl0sia1dj000u14nmil6oqaox">{{t "Open the route map"}}</a></p></noscript>
 	</div>
 </section>
@@ -11,8 +24,7 @@
 (function () {
 	var facade = document.querySelector('.route-map-facade');
 	if (!facade) return;
-	var button = facade.querySelector('.route-map-load');
-	button.addEventListener('click', function () {
+	function loadMap() {
 		var frame = document.createElement('iframe');
 		frame.src = facade.getAttribute('data-map-src');
 		frame.title = 'BOQ.BIKE route map';
@@ -21,6 +33,9 @@
 		frame.setAttribute('allow', 'fullscreen; geolocation');
 		facade.replaceWith(frame);
 		frame.focus();
+	}
+	facade.querySelectorAll('.route-map-load').forEach(function (button) {
+		button.addEventListener('click', loadMap);
 	});
 })();
 </script>

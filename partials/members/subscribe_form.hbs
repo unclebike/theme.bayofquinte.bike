@@ -14,18 +14,17 @@
 			</form>
 		</div>
 		{{/if}}
+		{{!-- The second box only shows to signed-in members. For everyone else it repeated the form's ask right below it. --}}
+		{{#if @member}}
 		<div class="subscribe-claim{{#if @site.cover_image}} is-cover{{/if}}">
-			{{#if @member}}
 			<h3>{{t "{site-title} allows riders to discover the most engaging gravel routes. Join our rides and events by becoming a member." site-title=@site.title}}</h3>
-			{{else}}
-			<h3>{{t "Subscribe to be notified of new content and support {site-title}, help keep this site independent." site-title=@site.title}}</h3>
-			{{/if}}
 			{{#if @site.cover_image}}
 			<div class="subscribe-cover global-image">
 				{{>images/site_cover_img}}
 			</div>
 			{{/if}}
 		</div>
+		{{/if}}
 	</div>
 </div>
 {{/is}}

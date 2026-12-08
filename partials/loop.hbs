@@ -25,7 +25,10 @@
                                         {{authors limit="1"}}
                                         {{t "and others"}}
                                     {{/has}}
+                                    <span class="loop-item-date">· <time datetime="{{date format="YYYY-MM-DD"}}">{{date format="MMMM D, YYYY"}}</time></span>
                                 </div>
+                            {{else}}
+                                <div class="loop-item-meta global-meta"><time datetime="{{date format="YYYY-MM-DD"}}">{{date format="MMMM D, YYYY"}}</time></div>
                             {{/if}}
                             {{^if custom_excerpt}}
                                 {{#if excerpt}}

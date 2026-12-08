@@ -1,0 +1,123 @@
+/* --------------------------------------------------------------------------
+   Homepage tweaks (loaded on the homepage only, from index.hbs)
+   Each rule notes the principle behind it. Colours and fonts come from
+   the theme's variables, so they follow the site styling and dark mode.
+   -------------------------------------------------------------------------- */
+
+/* Headings: even line lengths on short headings (text-wrap: balance).
+   Browsers without support ignore it. */
+.home-intro-title,
+.pinned-title,
+.loop-item-title,
+.route-map-title {
+   text-wrap: balance;
+}
+
+/* Paragraphs: avoid a single orphaned word on the last line. */
+.loop-item-excerpt,
+.route-map-text {
+   text-wrap: pretty;
+}
+
+/* Facts line under the H1: replaces the site description, which repeated
+   the heading. Figures set in tabular numerals so they read as data. */
+.home-intro-facts {
+   font-family: var(--font-family-primary);
+   font-size: clamp(16px, 0.9rem + 0.4vw, 19px);
+   line-height: 1.5;
+   max-width: 60ch;
+   margin: 0 auto 26px;
+   color: var(--color-font-two);
+   font-variant-numeric: tabular-nums;
+   text-wrap: balance;
+}
+
+/* Route map: show a still of the real map instead of a striped placeholder.
+   The picture is the data; the caption sits beside it, not on top of it. */
+.route-map-facade {
+   display: block;
+   height: auto;
+   min-height: 0;
+   padding: 0;
+   text-align: left;
+   background: none;
+}
+
+.route-map-preview {
+   display: block;
+   width: 100%;
+   margin: 0;
+   padding: 0;
+   cursor: pointer;
+   border: none;
+   border-radius: var(--border-radius);
+   overflow: hidden;
+   background-color: var(--color-one);
+}
+
+.route-map-preview img {
+   display: block;
+   width: 100%;
+   height: auto;
+   aspect-ratio: 1600 / 889;
+   object-fit: cover;
+}
+
+.route-map-preview:focus-visible {
+   outline: 3px solid var(--color-font-one);
+   outline-offset: 3px;
+}
+
+.route-map-caption {
+   display: flex;
+   flex-wrap: wrap;
+   align-items: center;
+   justify-content: space-between;
+   gap: 16px 32px;
+   margin-top: 22px;
+}
+
+.route-map-caption .route-map-title {
+   margin: 0 0 6px;
+}
+
+.route-map-caption .route-map-text {
+   max-width: 60ch;
+   margin: 0;
+   color: var(--color-font-two);
+}
+
+.route-map-credit {
+   font-size: 12px;
+   margin: 10px 0 0;
+   color: var(--color-font-two);
+}
+
+.route-map-credit a {
+   color: inherit;
+}
+
+@media (max-width: 768px) {
+   .route-map-facade {
+      height: auto;
+      min-height: 0;
+   }
+
+   .route-map-preview img {
+      aspect-ratio: 4 / 3;
+   }
+}
+
+/* Space between the tag section above and the map, which touched before. */
+.special-section + .route-map-section,
+.loop-section + .route-map-section,
+.pagination + .route-map-section {
+   margin-top: var(--margin-items);
+}
+
+/* Card dates: when a post was published is data the reader uses to judge
+   whether a ride report or event is current. Tabular figures, quiet tone. */
+.loop-item-date {
+   white-space: nowrap;
+   font-variant-numeric: tabular-nums;
+}
