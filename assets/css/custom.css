@@ -1639,3 +1639,272 @@ ______________________________________________________________*/
       min-height: 320px;
    }
 }
+
+/* ==========================================================================
+   Match app.boq.bike (Dec 2026)
+   The site keeps its cream page for reading and takes the app's header,
+   wordmark, Tide Sans lettering, yellow pill buttons and green dark mode.
+   App tokens: boq.bike static/css/app.css and themes/LucentLink-Hugo style.css
+   ========================================================================== */
+
+/* Tide Sans comes from app.boq.bike, which sends Access-Control-Allow-Origin: *.
+   If it fails to load, headings fall back to Mulish. */
+@font-face {
+   font-family: 'Tide Sans';
+   src: url('https://app.boq.bike/fonts/TideSans-400LilDude.woff') format('woff');
+   font-weight: 400;
+   font-style: normal;
+   font-display: swap;
+}
+
+@font-face {
+   font-family: 'Tide Sans';
+   src: url('https://app.boq.bike/fonts/TideSans-500Dudette.woff') format('woff');
+   font-weight: 500;
+   font-style: normal;
+   font-display: swap;
+}
+
+@font-face {
+   font-family: 'Tide Sans';
+   src: url('https://app.boq.bike/fonts/TideSans-700Mondo.woff') format('woff');
+   font-weight: 600 700;
+   font-style: normal;
+   font-display: swap;
+}
+
+:root {
+   /* Brand colours, same values as the app */
+   --boq-green: #576C5C;
+   --boq-green-deep: #4a5d4f;
+   --boq-green-night: #3f4f43;
+   --boq-sage: #84937B;
+   --boq-sage-light: #A4AF9D;
+   --boq-coral: #EF7B6D;
+   --boq-yellow: #FFC051;
+   --boq-yellow-hover: #ffcd73;
+   --boq-ink-on-yellow: #2B332D;
+
+   /* Ghost's Brand font setting still wins when it is not "Theme default" */
+   --font-family-primary: var(--gh-font-heading, 'Tide Sans', 'Mulish', sans-serif);
+   --font-weight-primary-regular: 500;
+
+   /* The app's rounder corners */
+   --border-radius: 12px;
+   --border-radius-small: 8px;
+   --border-radius-big: 16px;
+}
+
+/* Headings in Tide Sans bold, like the app */
+h1, h2, h3, h4, h5, h6 {
+   font-family: var(--font-family-primary);
+   font-weight: 700;
+   letter-spacing: -.01em;
+}
+
+/* Header: a green band like the app's top bar
+   –––––––––––––––––––––––––––––––––––––––––––––––––––– */
+.header-section {
+   --boq-band: var(--boq-green);
+   background-color: var(--boq-band);
+   /* Paint the band edge to edge while the content stays in the theme's column.
+      Sideways copies of the box (not a spread or clip-path), so the phone menu
+      can still drop below the header and nothing adds a horizontal scroll. */
+   box-shadow: -50vw 0 0 var(--boq-band), 50vw 0 0 var(--boq-band),
+      -100vw 0 0 var(--boq-band), 100vw 0 0 var(--boq-band);
+}
+
+.header-nav a,
+.header-search svg {
+   color: rgba(255, 255, 255, .92);
+   fill: rgba(255, 255, 255, .92);
+}
+
+.header-nav a {
+   font-weight: 500;
+}
+
+.header-nav a.is-active::before,
+.header-nav a.is-active:hover::before {
+   background-color: var(--boq-yellow);
+}
+
+.header-nav a:hover::before {
+   background-color: #fff;
+}
+
+.header-toggle .bar {
+   background-color: #fff;
+}
+
+/* Phone and tablet menu, and the desktop "more" dropdown, open in the same green */
+.header-checkbox:checked ~ nav,
+.header-nav-dropdown.is-active ul {
+   background-color: var(--boq-green-deep);
+}
+
+.header-nav-dropdown svg {
+   fill: rgba(255, 255, 255, .92);
+}
+
+/* Wordmark: icon plus live text, as in the app */
+.boq-wordmark {
+   display: inline-flex;
+   align-items: center;
+   gap: 12px;
+   text-decoration: none;
+   line-height: 1;
+   font-family: 'Tide Sans', 'Mulish', sans-serif;
+   font-weight: 600;
+   font-feature-settings: 'ss01';
+   letter-spacing: .01em;
+   white-space: nowrap;
+}
+
+.boq-wordmark img {
+   width: auto;
+   height: 44px;
+}
+
+.header-logo .boq-wordmark {
+   font-size: 30px;
+   color: #fff;
+}
+
+.footer-logo .boq-wordmark {
+   font-size: 24px;
+   color: var(--boq-green);
+}
+
+.footer-logo .boq-wordmark img {
+   height: 34px;
+}
+
+@media (max-width:480px) {
+   .header-logo .boq-wordmark {
+      font-size: 24px;
+      gap: 10px;
+   }
+
+   .boq-wordmark img {
+      height: 36px;
+   }
+}
+
+/* Buttons: yellow pill for the main action, outline pill for the second
+   –––––––––––––––––––––––––––––––––––––––––––––––––––– */
+.global-button,
+.header-nav .signup {
+   font-family: 'Tide Sans', 'Mulish', sans-serif;
+   font-weight: 600;
+   letter-spacing: 0;
+   color: var(--boq-ink-on-yellow);
+   border-radius: 999px;
+   background-color: var(--boq-yellow);
+}
+
+.global-button {
+   padding: 16px 28px;
+}
+
+.global-button:hover,
+.header-nav .signup:hover {
+   background-color: var(--boq-yellow-hover);
+}
+
+.header-nav .signin,
+.header-nav .account,
+.header-nav .signout {
+   font-family: 'Tide Sans', 'Mulish', sans-serif;
+   font-weight: 600;
+   letter-spacing: 0;
+   color: #fff;
+   border-radius: 999px;
+   background-color: transparent;
+   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .45);
+}
+
+.header-nav .signin:hover,
+.header-nav .account:hover,
+.header-nav .signout:hover {
+   background-color: rgba(255, 255, 255, .12);
+}
+
+/* The sponsor button and the Google Form submit used their own orange and coral.
+   The form's red error state stays. */
+.hero-sponsor-cta,
+.gf-btn:not(.error) {
+   color: var(--boq-ink-on-yellow);
+   background-color: var(--boq-yellow);
+}
+
+.hero-sponsor-cta,
+.gf-btn {
+   font-family: 'Tide Sans', 'Mulish', sans-serif;
+   font-weight: 600;
+   border-radius: 999px;
+}
+
+.hero-sponsor-cta:hover {
+   background-color: var(--boq-yellow-hover);
+}
+
+/* Ghost button cards in posts and pages follow the same rule */
+.kg-btn-accent {
+   color: var(--boq-ink-on-yellow) !important;
+   border-radius: 999px !important;
+   background-color: var(--boq-yellow) !important;
+}
+
+/* Cards: the app's rounder corners and a lighter shadow */
+.loop-item::after {
+   box-shadow: 0 12px 32px rgba(0, 0, 0, .08);
+}
+
+/* Dark mode in the app's greens instead of Shoji's navy
+   –––––––––––––––––––––––––––––––––––––––––––––––––––– */
+.dark-mode {
+   --color-font-one: #f7f9f9;
+   --color-font-two: rgba(247, 249, 249, .78);
+   --color-font-three: var(--boq-ink-on-yellow);
+   --color-body: var(--boq-green-deep);
+   --color-one: var(--boq-green);
+   --color-two: var(--boq-green);
+   --color-three: var(--boq-green-deep);
+   --color-four: #f7f9f9;
+   --color-five: var(--boq-sage);
+   --color-six: var(--boq-green-night);
+   --color-white: #f7f9f9;
+}
+
+.dark-mode .header-section {
+   --boq-band: var(--boq-green-night);
+}
+
+.dark-mode .footer-logo .boq-wordmark {
+   color: #f7f9f9;
+}
+
+@media (prefers-color-scheme:dark) {
+   .auto-dark-mode {
+      --color-font-one: #f7f9f9;
+      --color-font-two: rgba(247, 249, 249, .78);
+      --color-font-three: var(--boq-ink-on-yellow);
+      --color-body: var(--boq-green-deep);
+      --color-one: var(--boq-green);
+      --color-two: var(--boq-green);
+      --color-three: var(--boq-green-deep);
+      --color-four: #f7f9f9;
+      --color-five: var(--boq-sage);
+      --color-six: var(--boq-green-night);
+      --color-white: #f7f9f9;
+   }
+
+   .auto-dark-mode .header-section {
+      --boq-band: var(--boq-green-night);
+   }
+
+   .auto-dark-mode .footer-logo .boq-wordmark {
+      color: #f7f9f9;
+   }
+}
