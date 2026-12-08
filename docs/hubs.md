@@ -4,13 +4,15 @@ Both templates load `assets/css/hubs.css` (and nothing else extra), and follow t
 
 ## Regions (`custom-tags.hbs`, Ghost page template "Tags")
 
-- Heading and lede come from the page's title and excerpt. With no excerpt the theme shows a default lede. Page content, if any, shows under it.
-- Hastings County keeps its own banner at the top: the original purple "Wildly Hastings, Authentic" styling (`.hero-sponsor-*` in custom.css, wordmark from the `sponsor_logo` setting or `assets/image/HC-wordmark.svg`), now with its real route count and its three newest route posts.
-- Then one card for each other county tag: `prince-edward-county`, `lennox-addington-county`, `northumberland-county`, ordered by name.
-- **Route count = route posts**, i.e. posts with the county tag AND a tier tag (`rambler`, `adventurer`, `epic`, `explorer`). The tag's own post count includes event posts and stories, so it overstated routes (Hastings showed "16+" for 12 routes). A route post without a tier tag won't be counted: tag it.
-- The card lists up to four route posts (featured first, then newest) by name.
-- Guide, weekend-plan and tours links are matched by county slug in the template. If a page slug changes, update it there.
-- **Start towns** and **Ride for** are fixed lists of tag slugs. The old template showed "every other tag", which put Welcome, Events, Recap and Slake Snake under "Villages, Towns, Cities" and repeated the counties. Add a new town's slug to the list when it gets routes.
+Built from the site's own components so it keeps the brand, top to bottom:
+- Intro: page title and excerpt (default lede if none), yellow Join button (utm-tagged `regions_page`), link to the map.
+- **Hastings County banner** (`partials/hastings_banner.hbs`): the tag's hero picture shown whole (8:3), so the rider and green chain-dot line read as one graphic, with the Wildly Hastings wordmark (`sponsor_logo` setting or `assets/image/HC-wordmark.svg`) above the line. A deep purple band holds the tagline (tag description), the route count, links (gravel guide, weekend plan, hastings.bike) and the three newest Hastings route posts with their tier.
+- **County cards** for PEC, L&A and Northumberland: the original tag cards (icon picture, khaki bar, sage counter) with the counter labelled "routes", plus guide and weekend-plan links. Matched by slug in the template.
+- **Route map**: the homepage's map block (`partials/featured_route_embed.hbs`), so home.css is loaded too.
+- **Start towns** and **Ride for**: the theme's sage panel of tiles, from fixed slug lists (the old "every other tag" listed Welcome, Events, Recap and Slake Snake as towns). Tiles sit in an even grid and never break a word.
+- Join box.
+
+**Route count = route posts**: posts with the county tag AND a tier tag (`rambler`, `adventurer`, `epic`, `explorer`). The tag's own post count includes stories and events. A route post without a tier tag isn't counted.
 
 ## Events (`custom-events.hbs`, Ghost page template "Events")
 
