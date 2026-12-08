@@ -1,0 +1,8 @@
+{{!-- Thin "Join the club" bar above the header on every page. Hidden for signed-in members and when the Join bar text setting is blank. --}}
+{{#if @custom.join_bar_text}}
+{{^if @member}}
+<div class="join-bar">
+	<a class="join-bar-link" href="{{@custom.app_url}}/join/">{{@custom.join_bar_text}} <span aria-hidden="true">→</span></a>
+</div>
+{{/if}}
+{{/if}}

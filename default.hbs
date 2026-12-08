@@ -9,12 +9,14 @@
 		{{>services/google_fonts}}
 		<link rel="stylesheet" type="text/css" href="{{asset "css/screen.css"}}">
 		<link rel="stylesheet" type="text/css" href="{{asset "css/custom.css"}}">
+		<link rel="stylesheet" type="text/css" href="{{asset "css/join-bar.css"}}">
 		{{{block "custom_head"}}}
 		{{ghost_head}}
 		{{>schema/organization}}
 		{{#is "post"}}{{>schema/breadcrumbs}}{{/is}}
 	</head>
 	<body class="{{body_class}}{{#if @custom.navigation_on_the_right_side}} global-nav-right{{/if}}{{#if @custom.standard_load_more_button}} global-load-more{{/if}}">
+		{{>join_bar}}
 		<div class="global-wrap">
 			<div class="global-content">
 				{{>header}}
