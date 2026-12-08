@@ -40,8 +40,8 @@ Members-only routes have no public file, so the old worker stats card
 
 App links go to `https://app.boq.bike/r/<id>` (redirects to the app's route
 page; the app's slugs differ from Ghost's) with `ref=bayofquinte.bike`,
-`utm_medium=route_page` and `utm_content` = button, rwgps, gpx, map,
-elevation, stops, cues or footer.
+`utm_medium=route_page` and `utm_content` = `<ghost slug>-<slot>`, slot being
+button, rwgps, gpx, map, elevation, stops, cues or footer.
 
 ## What the post body should hold
 

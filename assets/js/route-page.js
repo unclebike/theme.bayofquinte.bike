@@ -47,8 +47,10 @@
     s = String(s || '').replace(/_/g, ' ').trim();
     return s.charAt(0).toUpperCase() + s.slice(1);
   }
+  // utm_content is <ghost slug>-<slot>, the convention the app records at join (boq.bike PR #114)
+  var POST_SLUG = (location.pathname.split('/').filter(Boolean)[0] || 'route');
   function appUrl(id, slotName) {
-    return APP + '/r/' + id + '?ref=bayofquinte.bike&utm_source=bayofquinte.bike&utm_medium=route_page&utm_content=' + slotName;
+    return APP + '/r/' + id + '?ref=bayofquinte.bike&utm_source=bayofquinte.bike&utm_medium=route_page&utm_content=' + encodeURIComponent(POST_SLUG + '-' + slotName);
   }
   function km(m) { return (m / 1000).toFixed(1); }
 
@@ -231,7 +233,9 @@
       var line = profile(pts, W, H);
       var big = (r.climbs || []).slice().sort(function (a, b) { return b.elevationGain - a.elevationGain; })[0];
       var caption = big
-        ? (r.climbs.length === 1 ? 'One climb' : r.climbs.length + ' climbs') + '. The biggest starts at km ' + km(big.startDistance) + ': ' + km(big.length) + ' km and ' + Math.round(big.elevationGain) + ' m up, steepest pitch ' + Math.round(big.maxGradient) + '%.'
+        ? (r.climbs.length === 1 ? 'One climb' : r.climbs.length + ' climbs') + '. The biggest starts at km ' + km(big.startDistance) + ': ' + km(big.length) + ' km and ' + Math.round(big.elevationGain) + ' m up' +
+          // GPS spikes can report pitches of several hundred percent; leave those out
+          (big.maxGradient > 0 && big.maxGradient <= 30 ? ', steepest pitch ' + Math.round(big.maxGradient) + '%.' : '.')
         : 'No sustained climbs.';
       html +=
         '<section class="rp-panel rp-elev">' +
