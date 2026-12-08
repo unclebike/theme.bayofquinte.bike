@@ -24,10 +24,8 @@
 		{ "@type": "AdministrativeArea", "name": "Northumberland County, Ontario" }
 	],
 	"sameAs": [
-		"https://ridewithgps.com/organizations/6600-bayofquinte-bike",
-		"https://www.instagram.com/bayofquinte.bike/"{{#if @site.facebook}},
-		"{{social_url type="facebook"}}"{{/if}}{{#if @site.twitter}},
-		"{{social_url type="twitter"}}"{{/if}}
+		"https://ridewithgps.com/organizations/6600-bayofquinte-bike"{{#social_accounts @site}},
+		{{json href}}{{/social_accounts}}
 	]
 }
 </script>
