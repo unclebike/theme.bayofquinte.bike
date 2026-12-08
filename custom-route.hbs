@@ -53,6 +53,9 @@
 		<div class="route-sections" data-route-sections></div>
 		<aside class="join-cta route-ride-it">
 			<h2 class="join-cta-title">{{t "Ride {title} with the club" title=title}}</h2>
+			{{#if @member.paid}}
+			<p class="join-cta-text">{{t "Thanks for backing the routes. You keep them free."}}</p>
+			{{/if}}
 			<p class="join-cta-text">{{t "Membership is free. In the BOQ.BIKE app you get:"}}</p>
 			<ul class="join-cta-list">
 				<li>{{t "The GPX, and turn-by-turn on your phone, Garmin, Wahoo or Karoo"}}</li>
