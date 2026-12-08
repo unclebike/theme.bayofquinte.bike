@@ -1,0 +1,15 @@
+{{!-- More routes in the same region. Route posts carry the internal tag #route
+     (slug hash-route). Hidden by route.css when there are none. --}}
+{{#if primary_tag}}
+<div id="related" class="post-related-section special-section route-more">
+	<div class="global-heading">
+		<h3>{{t "More routes in {region}" region=primary_tag.name}}</h3>
+		<a href="{{primary_tag.url}}">{{t "See all {region}" region=primary_tag.name}}{{>icons/site/arrow_right}}</a>
+	</div>
+	{{#get "posts" limit="4" filter="tag:hash-route+tag:{{primary_tag.slug}}+id:-{{id}}" include="authors,tags" as |route_posts|}}
+	{{#if route_posts}}
+	{{>sections_content}}
+	{{/if}}
+	{{/get}}
+</div>
+{{/if}}
