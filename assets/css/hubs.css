@@ -1,0 +1,454 @@
+/* --------------------------------------------------------------------------
+   Hub pages: Regions (custom-tags.hbs) and Events (custom-events.hbs).
+   Loaded by those two templates only. Same rules as the homepage (home.css):
+   real figures up front, small dated multiples, no empty or repeated blocks,
+   balanced headings, tabular numerals, a capped reading measure.
+   Colours and fonts come from the theme variables, so dark mode follows.
+   -------------------------------------------------------------------------- */
+
+.hub-intro {
+   max-width: 760px;
+   margin: 5vh 0 4vh;
+}
+
+.hub-title {
+   margin: 0 0 12px;
+   font-size: clamp(36px, 1.6rem + 2.4vw, 56px);
+   line-height: 1.05;
+   text-wrap: balance;
+}
+
+.hub-lede {
+   max-width: 60ch;
+   margin: 0;
+   font-size: clamp(17px, 0.95rem + 0.35vw, 20px);
+   line-height: 1.5;
+   color: var(--color-font-two);
+   text-wrap: pretty;
+}
+
+.hub-actions {
+   display: flex;
+   flex-wrap: wrap;
+   align-items: center;
+   gap: 14px 24px;
+   margin-top: 24px;
+}
+
+.hub-actions-link,
+.hub-section-more {
+   font-size: 16px;
+   text-decoration: underline;
+   text-underline-offset: 3px;
+}
+
+.hub-actions-link {
+   font-family: var(--font-family-primary);
+   font-weight: 600;
+   color: var(--color-font-one);
+}
+
+.global-main > .hub-content.post-content {
+   max-width: 760px;
+   margin: 0 0 5vh;
+   padding: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Regions: one card per county. Picture 3:2 with its space reserved,
+   the route count as a labelled figure, the newest routes by name,
+   and the county's guide and weekend plan one tap away.
+   -------------------------------------------------------------------------- */
+.hub-regions {
+   display: grid;
+   grid-template-columns: repeat(2, minmax(0, 1fr));
+   gap: var(--margin-items);
+   margin-bottom: 6vh;
+}
+
+.region-card {
+   display: flex;
+   flex-direction: column;
+   overflow: hidden;
+   border-radius: var(--border-radius-big);
+   background-color: var(--color-two);
+}
+
+.region-card-image,
+.event-card-image {
+   position: relative;
+   overflow: hidden;
+}
+
+.region-card-image img,
+.event-card-image img {
+   position: absolute;
+   inset: 0;
+}
+
+.region-card-image {
+   display: block;
+   aspect-ratio: 3 / 2;
+   background-color: var(--color-one);
+}
+
+.region-card-image picture,
+.region-card-image img {
+   display: block;
+   width: 100%;
+   height: 100%;
+   object-fit: cover;
+}
+
+.region-card-body {
+   display: flex;
+   flex: 1;
+   flex-direction: column;
+   gap: 12px;
+   padding: 20px 22px 22px;
+}
+
+.region-card-head {
+   display: flex;
+   align-items: baseline;
+   justify-content: space-between;
+   gap: 16px;
+}
+
+.region-card-title {
+   margin: 0;
+   font-size: clamp(22px, 1.1rem + 0.6vw, 28px);
+   line-height: 1.15;
+   text-wrap: balance;
+}
+
+.region-card-title a {
+   color: inherit;
+}
+
+.region-card-count {
+   flex: none;
+   margin: 0;
+   font-size: 15px;
+   white-space: nowrap;
+   color: var(--color-font-two);
+   font-variant-numeric: tabular-nums;
+}
+
+.region-card-count strong {
+   font-family: var(--font-family-primary);
+   font-size: 22px;
+   color: var(--color-font-one);
+}
+
+.region-card-text,
+.region-card-routes,
+.region-card-partner {
+   max-width: 60ch;
+   margin: 0;
+   font-size: 16px;
+   line-height: 1.5;
+   text-wrap: pretty;
+}
+
+.region-card-text {
+   color: var(--color-font-one);
+}
+
+.region-card-routes {
+   color: var(--color-font-two);
+}
+
+.region-card-routes a {
+   color: var(--color-font-one);
+   text-decoration: underline;
+   text-decoration-thickness: 1px;
+   text-underline-offset: 3px;
+}
+
+.region-card-links {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 10px;
+   margin: auto 0 0;
+   padding: 6px 0 0;
+   list-style: none;
+}
+
+.region-card-links a {
+   display: inline-flex;
+   align-items: center;
+   gap: 6px;
+   min-height: 40px;
+   padding: 0 16px;
+   font-family: var(--font-family-primary);
+   font-size: 15px;
+   font-weight: 600;
+   border: 1px solid currentColor;
+   border-radius: 999px;
+   color: var(--color-font-one);
+   text-decoration: none;
+}
+
+.region-card-links a:hover {
+   background-color: var(--overlay-button);
+}
+
+.region-card-links .region-card-primary {
+   border-color: var(--boq-green, var(--color-six));
+   background-color: var(--boq-green, var(--color-six));
+   color: #fff;
+}
+
+.region-card-links .region-card-primary:hover {
+   background-color: var(--boq-green-deep, var(--color-six));
+}
+
+.region-card-links svg {
+   width: 14px;
+   height: 14px;
+   fill: currentColor;
+}
+
+.region-card-partner {
+   font-size: 14px;
+   color: var(--color-font-two);
+}
+
+.region-card-partner a {
+   color: inherit;
+   text-decoration: underline;
+}
+
+/* Start towns and themes: compact labelled chips instead of big boxes,
+   and only places under "Start towns". */
+.hub-chips {
+   margin-bottom: 6vh;
+}
+
+.hub-chips-title,
+.hub-section-title {
+   margin: 0 0 14px;
+   font-size: 20px;
+   text-wrap: balance;
+}
+
+.hub-chip-list {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 10px;
+   margin: 0 0 28px;
+   padding: 0;
+   list-style: none;
+}
+
+.hub-chip {
+   display: inline-flex;
+   align-items: center;
+   gap: 10px;
+   min-height: 44px;
+   padding: 0 8px 0 18px;
+   font-family: var(--font-family-primary);
+   font-weight: 600;
+   border-radius: 999px;
+   background-color: var(--color-two);
+   color: var(--color-font-one);
+   text-decoration: none;
+}
+
+.hub-chip:hover {
+   background-color: var(--color-one);
+}
+
+.hub-chip-count {
+   min-width: 28px;
+   padding: 3px 8px;
+   font-size: 14px;
+   text-align: center;
+   border-radius: 999px;
+   background-color: var(--color-body);
+   font-variant-numeric: tabular-nums;
+}
+
+.hub-chips-note {
+   margin: -12px 0 0;
+   font-size: 13px;
+   color: var(--color-font-two);
+}
+
+/* --------------------------------------------------------------------------
+   Events
+   -------------------------------------------------------------------------- */
+.hub-section {
+   margin-bottom: 6vh;
+}
+
+.hub-section-head {
+   max-width: 900px;
+   display: flex;
+   flex-wrap: wrap;
+   align-items: baseline;
+   justify-content: space-between;
+   gap: 8px 24px;
+}
+
+.hub-section-more {
+   font-family: var(--font-family-primary);
+   font-weight: 600;
+   color: var(--color-font-one);
+}
+
+.hub-empty {
+   max-width: 760px;
+   padding: 24px 26px;
+   border: 2px dashed var(--color-one);
+   border-radius: var(--border-radius-big);
+}
+
+.hub-empty p {
+   max-width: 60ch;
+   margin: 0 0 10px;
+   color: var(--color-font-one);
+}
+
+.hub-empty p:last-child {
+   margin-bottom: 0;
+}
+
+.hub-empty a,
+.hub-note a {
+   color: inherit;
+   text-decoration: underline;
+}
+
+.hub-note {
+   max-width: 900px;
+   margin: 10px 0 0;
+   font-size: 13px;
+   color: var(--color-font-two);
+}
+
+.event-cards {
+   display: grid;
+   grid-template-columns: repeat(3, minmax(0, 1fr));
+   gap: var(--margin-items);
+}
+
+.event-card {
+   overflow: hidden;
+   border-radius: var(--border-radius-big);
+   background-color: var(--color-two);
+}
+
+.event-card-image {
+   display: block;
+   aspect-ratio: 3 / 2;
+   background-color: var(--color-one);
+}
+
+.event-card-image img {
+   display: block;
+   width: 100%;
+   height: 100%;
+   object-fit: cover;
+}
+
+.event-card-body {
+   padding: 16px 18px 18px;
+}
+
+.event-card-title {
+   margin: 0 0 8px;
+   font-size: 20px;
+   text-wrap: balance;
+}
+
+.event-card-title a {
+   color: inherit;
+}
+
+.event-card-text {
+   margin: 0;
+   color: var(--color-font-two);
+   text-wrap: pretty;
+}
+
+/* Past events: a dated list reads faster than ten big cards, and
+   shows the whole run of events (how long and how often) at a glance. */
+.event-list {
+   max-width: 900px;
+   margin: 0;
+   padding: 0;
+   list-style: none;
+   border-top: 1px solid var(--color-one);
+}
+
+.event-row {
+   display: grid;
+   grid-template-columns: 6.5em 1fr auto;
+   align-items: center;
+   gap: 18px;
+   min-height: 64px;
+   padding: 8px 0;
+   border-bottom: 1px solid var(--color-one);
+}
+
+.event-row-date {
+   font-size: 15px;
+   color: var(--color-font-two);
+   font-variant-numeric: tabular-nums;
+   white-space: nowrap;
+}
+
+.event-row-title {
+   font-family: var(--font-family-primary);
+   font-size: 17px;
+   line-height: 1.3;
+   color: var(--color-font-one);
+   text-wrap: balance;
+}
+
+.event-row-image {
+   display: block;
+   width: 72px;
+   height: 48px;
+   object-fit: cover;
+   border-radius: var(--border-radius);
+}
+
+/* The join box sits outside .post-content on hub pages, so give it
+   the same type it has under posts. */
+.global-main > .join-cta .join-cta-title {
+   margin: 0 0 10px;
+   font-size: 24px;
+}
+
+.global-main > .join-cta .join-cta-text {
+   max-width: 60ch;
+   margin: 0 0 22px;
+}
+
+@media (max-width: 1024px) {
+   .event-cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+   }
+}
+
+@media (max-width: 768px) {
+   .hub-regions,
+   .event-cards {
+      grid-template-columns: 1fr;
+   }
+
+   .region-card-body {
+      padding: 16px 16px 18px;
+   }
+
+   .event-row {
+      grid-template-columns: 5.5em 1fr;
+   }
+
+   .event-row-image {
+      display: none;
+   }
+}

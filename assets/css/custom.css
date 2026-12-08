@@ -1601,20 +1601,6 @@ ______________________________________________________________*/
    margin: 14px 0 0;
 }
 
-/* Events hub
-   –––––––––––––––––––––––––––––––––––––––––––––––––––– */
-.events-hub .post-content {
-   margin-bottom: 4vh;
-}
-
-.events-hub-register {
-   margin-top: 30px;
-}
-
-.post-content .events-hub-register .global-button {
-   text-decoration: none;
-}
-
 .global-heading h2 {
    font-size: 18px;
    box-sizing: border-box;
@@ -1622,15 +1608,6 @@ ______________________________________________________________*/
    width: 100%;
    margin: 0;
    padding-right: 20px;
-}
-
-.events-hub-list {
-   margin-bottom: 6vh;
-}
-
-.events-hub-empty {
-   padding: 0 60px;
-   color: var(--color-font-two);
 }
 
 @media (max-width:768px) {
