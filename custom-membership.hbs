@@ -21,6 +21,9 @@
 	<h3>{{t "Choose your plan"}}</h3>
 </div>
 {{>members/tiers free_tier=true}}
+{{#if @site.paid_members_enabled}}
+<p class="membership-gift">{{t "Know someone who should join the BOQ.BIKE club?"}} <a href="#/portal/gift" data-portal="gift">{{t "Gift them a Supporter year"}} <span aria-hidden="true">→</span></a></p>
+{{/if}}
 {{^if @member}}
 <small class="global-question">{{t "Already have an account?"}} <a href="{{@site.url}}/signin/">{{t "Sign in"}}</a></small>
 {{/if}}
