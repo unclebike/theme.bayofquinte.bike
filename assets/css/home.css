@@ -121,3 +121,124 @@
    white-space: nowrap;
    font-variant-numeric: tabular-nums;
 }
+
+/* --------------------------------------------------------------------------
+   Denser post cards (homepage only)
+   Pictures were up to 500px tall, so a screen held two or three posts.
+   A fixed 3:2 picture and tighter padding fit a row of four, so the eye
+   compares more posts at once (Tufte's small multiples; Bikepacking.com's
+   rows of small dated cards). The faint drop shadow carried no data.
+   -------------------------------------------------------------------------- */
+.home-template .loop-item::after {
+   display: none;
+}
+
+.home-template .loop-item-image {
+   height: auto;
+   min-height: 0;
+   max-height: none;
+   aspect-ratio: 3 / 2;
+}
+
+.home-template .loop-item.is-first.is-image .loop-item-image {
+   aspect-ratio: 16 / 9;
+}
+
+.home-template .loop-item-content {
+   padding: 16px 18px 12px;
+}
+
+.home-template .loop-item-title {
+   font-size: clamp(18px, 0.9rem + 0.45vw, 22px);
+   margin-bottom: 8px;
+}
+
+.home-template .loop-item.is-first .loop-item-title {
+   font-size: clamp(22px, 1rem + 0.8vw, 28px);
+}
+
+.home-template .loop-item-meta {
+   margin-bottom: 8px;
+}
+
+.home-template .loop-item-excerpt {
+   font-size: 14px;
+   line-height: 1.45;
+}
+
+.home-template .loop-item-tags a {
+   margin: 0 0 16px 18px;
+}
+
+/* --------------------------------------------------------------------------
+   Partner logo strip (partials/partner_strip.hbs)
+   Logos in one muted tone so no single brand shouts; colour on hover.
+   -------------------------------------------------------------------------- */
+.partner-strip {
+   margin: var(--margin-items) 0 0;
+}
+
+.partner-strip-logos {
+   display: grid;
+   grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+   gap: 28px 36px;
+   align-items: center;
+   margin: 0;
+   padding: 34px 40px;
+   list-style: none;
+   border-radius: var(--border-radius);
+   background-color: #fff;
+}
+
+.partner-strip-logos li {
+   display: flex;
+   justify-content: center;
+   margin: 0;
+   padding: 0;
+}
+
+.partner-strip-logos img {
+   display: block;
+   width: auto;
+   max-width: 100%;
+   height: auto;
+   max-height: 56px;
+   filter: grayscale(1);
+   opacity: .8;
+   transition: filter .2s ease, opacity .2s ease;
+}
+
+.partner-strip-logos li:hover img {
+   filter: none;
+   opacity: 1;
+}
+
+.partner-strip-credit {
+   font-size: 14px;
+   line-height: 1.5;
+   max-width: 70ch;
+   margin: 14px 0 0;
+   color: var(--color-font-two);
+   text-wrap: pretty;
+}
+
+@media (max-width: 480px) {
+   .partner-strip-logos {
+      grid-template-columns: repeat(2, 1fr);
+      padding: 24px;
+   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+   .partner-strip-logos img {
+      transition: none;
+   }
+}
+
+/* "More from this tag": with one or two posts, Shoji stretched a single
+   card across the whole row with a 240px picture. Keep cards at their
+   own width instead. */
+.home-template .special-item {
+   flex-grow: 0;
+   min-width: 220px;
+}

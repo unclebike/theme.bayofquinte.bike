@@ -53,10 +53,21 @@
       "footer_copyright" : {
         "type" : "text"
       },
+      "show_partner_strip" : {
+        "default" : true,
+        "description" : "Show the partner logo strip on the homepage",
+        "group" : "homepage",
+        "type" : "boolean"
+      },
       "homepage_heading" : {
         "default" : "Gravel cycling routes and events in the Bay of Quinte, Ontario",
         "description" : "Homepage main heading (H1). Say what the site is about.",
         "group" : "homepage",
+        "type" : "text"
+      },
+      "join_bar_text" : {
+        "default" : "Join the BOQ.BIKE club free for GPX downloads and navigation",
+        "description" : "Thin bar above the header on every page, linking to the app's Join page. Blank hides it.",
         "type" : "text"
       },
       "homepage_facts" : {

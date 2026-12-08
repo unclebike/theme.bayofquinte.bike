@@ -1,0 +1,35 @@
+/* Thin "Join the club" bar above the header (partials/join_bar.hbs).
+   One quiet band, one link: the site's main ask on every page.
+   Uses the brand green from the styling update when present, else Shoji's dark tone. */
+.join-bar {
+   text-align: center;
+   background-color: var(--boq-green-deep, #4a5d4f);
+}
+
+.join-bar-link {
+   display: block;
+   padding: 9px 15px;
+   font-family: var(--font-family-primary);
+   font-size: 15px;
+   line-height: 1.35;
+   color: #fff;
+   text-decoration: none;
+   text-wrap: balance;
+}
+
+.join-bar-link {
+   text-decoration: underline;
+   text-decoration-thickness: 1px;
+   text-underline-offset: 3px;
+}
+
+.join-bar-link span {
+   color: var(--boq-yellow, #FFC051);
+}
+
+@media (max-width: 480px) {
+   .join-bar-link {
+      padding: 8px 12px;
+      font-size: 13px;
+   }
+}
