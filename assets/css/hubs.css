@@ -239,10 +239,19 @@
    margin-bottom: 6vh;
 }
 
-.hub-chips-title,
-.hub-section-title {
+.hub-chips-title {
    margin: 0 0 14px;
    font-size: 20px;
+   text-wrap: balance;
+}
+
+/* Section titles and the page content's own h2s share one size, so
+   "Upcoming", "Signature events" and "Past events" read as equals. */
+.hub-section-title,
+.global-main > .hub-content.post-content h2 {
+   margin: 0 0 16px;
+   font-size: clamp(26px, 1.2rem + 1vw, 34px);
+   line-height: 1.15;
    text-wrap: balance;
 }
 
