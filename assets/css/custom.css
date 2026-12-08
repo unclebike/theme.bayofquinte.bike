@@ -1991,3 +1991,78 @@ h1, h2, h3, h4, h5, h6 {
       overflow: clip;
    }
 }
+
+/* --------------------------------------------------------------------------
+   Ghost features (2026-12): native share window, social accounts, gift link
+   -------------------------------------------------------------------------- */
+
+/* Share: the first tile opens Ghost's share window (#/share). Same khaki
+   tile as the copy button, just wide enough for a word in Tide Sans. */
+.post-share-wrap a.post-share-native {
+   font-family: 'Tide Sans', 'Mulish', sans-serif;
+   font-size: 17px;
+   font-weight: 700;
+   gap: 10px;
+   width: auto;
+   padding: 0 30px;
+   color: var(--color-font-one);
+}
+
+.post-share-wrap a.post-share-native:hover {
+   color: var(--color-font-three);
+}
+
+.post-share-native + .post-share-link {
+   margin-left: 2px;
+}
+
+@media (max-width:480px) {
+   .post-share-wrap a.post-share-native {
+      font-size: 16px;
+      padding: 0 24px;
+   }
+}
+
+/* Gift a Supporter year: a quiet text link with the coral underline,
+   in the footer and under the plans on the membership page. Opens
+   Ghost's gift checkout (#/portal/gift). */
+.footer-gift,
+.membership-gift a {
+   font-family: 'Tide Sans', 'Mulish', sans-serif;
+   font-weight: 600;
+   color: var(--color-font-one);
+   text-decoration: underline;
+   text-decoration-color: var(--boq-coral);
+   text-decoration-thickness: 2px;
+   text-underline-offset: 4px;
+}
+
+.footer-gift span,
+.membership-gift a span {
+   color: var(--boq-coral);
+}
+
+.footer-gift:hover,
+.membership-gift a:hover {
+   text-decoration-color: currentColor;
+}
+
+.footer-gift {
+   font-size: 15px;
+   display: inline-block;
+   margin-top: 14px;
+}
+
+.membership-gift {
+   font-size: 17px;
+   margin: 0 auto 3vh;
+   padding: 0 15px;
+   text-align: center;
+   color: var(--color-font-two);
+}
+
+.membership-gift + small {
+   margin-top: 0;
+   margin-bottom: 4vh;
+   text-align: center;
+}
