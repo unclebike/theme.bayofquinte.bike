@@ -111,8 +111,8 @@
         "type" : "text"
       },
       "tags_widget_url_slug" : {
-        "default" : "/tags/",
-        "description" : "Specify the slug with leading and trailing slashes for the tags widget, e.g. /tags/",
+        "default" : "/regions/",
+        "description" : "Specify the slug with leading and trailing slashes for the tags widget, e.g. /regions/",
         "type" : "text"
       }
     },
