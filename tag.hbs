@@ -33,7 +33,10 @@
 
 {{/tag}}
 
-{{#match tag.slug "hastings-county"}}{{else}}
+{{#match tag.slug "hastings-county"}}{{else match tag.slug "quinte-west"}}
+{{#contentFor "custom_head"}}<link rel="stylesheet" type="text/css" href="{{asset "css/hubs.css"}}">{{/contentFor}}
+{{> "quinte_west_tag"}}
+{{else}}
 {{> "loop"}}
 {{pagination}}
 {{/match}}

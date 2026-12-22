@@ -3,6 +3,9 @@
 	assets/js/hastings-tag.js fills in the numbers, gravel bar, peppers, route shape and the
 	app button from the route's public file in the app; until then (or without JavaScript)
 	the card is a plain link to the route post.
+	Town spans: the first one is the route's start town (hastings-tag.js groups by it). Ridge to
+	Ridge carries quinte-west because it rides through the city, but it starts north of Belleville,
+	so it gets no Quinte West town here.
 --}}
 <article class="ht-card" data-tier="{{tier}}" data-slug="{{slug}}" data-title="{{title}}" data-url="{{url}}">
 	<a class="ht-card-photo" href="{{url}}" tabindex="-1" aria-hidden="true">
@@ -17,7 +20,7 @@
 	</a>
 	<div class="ht-card-body">
 		<h3 class="ht-card-title"><a href="{{url}}">{{title}}</a></h3>
-		<p class="ht-card-meta">{{#foreach tags}}{{#match slug "stirling"}}<span class="ht-town" data-town="{{slug}}">{{name}}</span>{{else match slug "tweed"}}<span class="ht-town" data-town="{{slug}}">{{name}}</span>{{else match slug "read"}}<span class="ht-town" data-town="{{slug}}">{{name}}</span>{{else match slug "quinte-west"}}<span class="ht-town" data-town="{{slug}}">{{name}}</span>{{else match slug "belleville"}}<span class="ht-town" data-town="{{slug}}">{{name}}</span>{{else match slug "tyendinaga"}}<span class="ht-town" data-town="{{slug}}">{{name}}</span>{{/match}}{{/foreach}}<span class="ht-loop"></span></p>
+		<p class="ht-card-meta">{{#foreach tags}}{{#match slug "stirling"}}<span class="ht-town" data-town="{{slug}}">{{name}}</span>{{else match slug "tweed"}}<span class="ht-town" data-town="{{slug}}">{{name}}</span>{{else match slug "read"}}<span class="ht-town" data-town="{{slug}}">{{name}}</span>{{else match slug "quinte-west"}}{{#match ../slug "ridge-to-ridge"}}{{else}}<span class="ht-town" data-town="{{slug}}">{{name}}</span>{{/match}}{{else match slug "belleville"}}<span class="ht-town" data-town="{{slug}}">{{name}}</span>{{else match slug "tyendinaga"}}<span class="ht-town" data-town="{{slug}}">{{name}}</span>{{/match}}{{/foreach}}<span class="ht-loop"></span></p>
 		<div class="ht-card-facts" hidden>
 			<p class="ht-card-nums"><b class="km"></b> km <b class="up"></b> m up <b class="gr"></b> gravel</p>
 			<div class="ht-card-gravel"><span></span></div>
