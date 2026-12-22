@@ -2073,3 +2073,34 @@ h1, h2, h3, h4, h5, h6 {
 .newsletter-choice { display: flex; gap: .8rem; align-items: flex-start; margin: .6rem 0; cursor: pointer; font-size: 1.5rem; line-height: 1.4; }
 .newsletter-choice input { margin-top: .3rem; accent-color: var(--boq-green, #576C5C); width: 1.6rem; height: 1.6rem; flex: none; }
 .newsletter-choice small { display: block; opacity: .75; font-size: 1.3rem; }
+
+/* Tables: never split words; on phones the table scrolls sideways instead of crushing its columns */
+.post-content table {
+   word-break: normal;
+   overflow-wrap: normal;
+}
+
+@media (max-width:768px) {
+   .post-content table {
+      display: block;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      /* A shadow on the edge that has more to scroll to; it goes away at the end */
+      background:
+         linear-gradient(to right, var(--color-body) 40%, transparent) left / 40px 100% no-repeat local,
+         linear-gradient(to left, var(--color-body) 40%, transparent) right / 40px 100% no-repeat local,
+         linear-gradient(to right, rgba(0, 0, 0, .22), transparent) left / 14px 100% no-repeat scroll,
+         linear-gradient(to left, rgba(0, 0, 0, .22), transparent) right / 14px 100% no-repeat scroll;
+   }
+
+   .post-content th,
+   .post-content td {
+      min-width: 86px;
+      vertical-align: top;
+   }
+
+   .post-content th:last-child,
+   .post-content td:last-child {
+      min-width: 190px;
+   }
+}
